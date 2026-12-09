@@ -1,5 +1,5 @@
 import { Spinner, Palette } from "std-widgets.slint";
-import { AppState, Actions, ConnState, KeySlot, Prefs } from "globals.slint";
+import { AppState, Actions, AudioLink, ConnState, KeySlot, Prefs } from "globals.slint";
 import { Theme } from "theme.slint";
 import { Labels } from "labels.slint";
 import { SidebarItem, IconButton, BatteryGauge, Banner, BannerKind, Confirm, Icon } from "components.slint";
@@ -10,7 +10,7 @@ import { DevicePage } from "pages/device.slint";
 import { AdvancedPage } from "pages/advanced.slint";
 import { SettingsPage } from "pages/settings.slint";
 
-export { AppState, Actions, ConnState, KeySlot, Prefs }
+export { AppState, Actions, AudioLink, ConnState, KeySlot, Prefs }
 
 struct NavItem {
     title: string,
@@ -59,12 +59,12 @@ component DeviceSummary inherits Rectangle {
                             width: 7px;
                             height: 7px;
                             border-radius: 3.5px;
-                            background: Labels.status-color(AppState.conn);
+                            background: Labels.status-color(AppState.conn, AppState.audio-missing);
                             animate background { duration: Theme.anim; }
                         }
                     }
                     Text {
-                        text: Labels.status(AppState.conn);
+                        text: Labels.status(AppState.conn, AppState.audio-missing);
                         color: Theme.text-secondary;
                         font-size: Theme.font-small;
                         overflow: elide;
@@ -211,7 +211,7 @@ export component MainWindow inherits Window {
                 }
             }
 
-            if !root.on-settings && !AppState.can-edit: HorizontalLayout {
+            if !root.on-settings && (!AppState.can-edit || AppState.audio-missing): HorizontalLayout {
                 padding-left: 24px;
                 padding-right: 24px;
                 padding-bottom: 14px;
@@ -222,7 +222,7 @@ export component MainWindow inherits Window {
                     max-width: 760px;
                     horizontal-stretch: 1;
                     kind: AppState.conn == ConnState.error ? BannerKind.danger : BannerKind.info;
-                    text: Labels.hint(AppState.conn, AppState.status-text);
+                    text: AppState.audio-missing ? Labels.audio-hint() : Labels.hint(AppState.conn, AppState.status-text);
                 }
                 Rectangle {
                     horizontal-stretch: 0;

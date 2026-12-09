@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: h3p\n"
-"POT-Creation-Date: 2026-12-09 19:36+0000\n"
+"POT-Creation-Date: 2026-12-09 20:09+0000\n"
 "PO-Revision-Date: 2026-12-09 18:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: Português (Brasil)\n"
@@ -110,46 +110,50 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: ui/labels.slint:8
+msgid "Found · no audio"
+msgstr "Encontrado · sem áudio"
+
+#: ui/labels.slint:11
 msgid "Searching for the headset…"
 msgstr "Procurando o fone…"
 
-#: ui/labels.slint:11
+#: ui/labels.slint:14
 msgid "Connecting…"
 msgstr "Conectando…"
 
-#: ui/labels.slint:14
+#: ui/labels.slint:17
 msgid "Initializing…"
 msgstr "Inicializando…"
 
-#: ui/labels.slint:17
+#: ui/labels.slint:20
 msgid "Syncing…"
 msgstr "Sincronizando…"
 
-#: ui/labels.slint:20
+#: ui/labels.slint:23
 msgid "Connected"
 msgstr "Conectado"
 
-#: ui/labels.slint:23
+#: ui/labels.slint:26
 msgid "Connected · idle"
 msgstr "Conectado · em espera"
 
-#: ui/labels.slint:26
+#: ui/labels.slint:29
 msgid "Reconnecting…"
 msgstr "Reconectando…"
 
-#: ui/labels.slint:29
+#: ui/labels.slint:32
 msgid "Paused in background"
 msgstr "Pausado em segundo plano"
 
-#: ui/labels.slint:32
+#: ui/labels.slint:35
 msgid "Connection error"
 msgstr "Erro de conexão"
 
-#: ui/labels.slint:34
+#: ui/labels.slint:37
 msgid "Disconnected"
 msgstr "Desconectado"
 
-#: ui/labels.slint:39
+#: ui/labels.slint:42
 msgid ""
 "The connection pauses while this window is in the background, so other "
 "devices such as your phone can connect. Click this window to reconnect."
@@ -158,7 +162,7 @@ msgstr ""
 "outros aparelhos, como o celular, possam se conectar. Clique nesta janela "
 "para reconectar."
 
-#: ui/labels.slint:42
+#: ui/labels.slint:45
 msgid ""
 "Could not reach the headset ({}). Make sure it is on, nearby and not "
 "connected to another app, then click this window again."
@@ -166,7 +170,7 @@ msgstr ""
 "Não foi possível falar com o fone ({}). Verifique se ele está ligado, por "
 "perto e sem conexão com outro app, e clique nesta janela de novo."
 
-#: ui/labels.slint:44
+#: ui/labels.slint:47
 msgid ""
 "Connecting to the headset. Make sure it is on and nearby; settings appear as "
 "soon as they are read."
@@ -174,95 +178,127 @@ msgstr ""
 "Conectando ao fone. Verifique se ele está ligado e por perto; os ajustes "
 "aparecem assim que forem lidos."
 
-#: ui/labels.slint:66
+#: ui/labels.slint:52
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this Mac for audio. To listen, open System Settings › Bluetooth and "
+"connect it. If it is not listed, put the headset in pairing mode first."
+msgstr ""
+"O app consegue mudar os ajustes do fone, mas ele não está conectado a este "
+"Mac para áudio. Para ouvir, abra Ajustes do Sistema › Bluetooth e conecte o "
+"fone. Se ele não aparecer na lista, coloque-o antes em modo de pareamento."
+
+#: ui/labels.slint:55
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this PC for audio. To listen, open Settings › Bluetooth & devices and "
+"connect it. If it is not listed, put the headset in pairing mode first."
+msgstr ""
+"O app consegue mudar os ajustes do fone, mas ele não está conectado a este "
+"PC para áudio. Para ouvir, abra Configurações › Bluetooth e dispositivos e "
+"conecte o fone. Se ele não aparecer na lista, coloque-o antes em modo de "
+"pareamento."
+
+#: ui/labels.slint:57
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this computer for audio. To listen, connect it in your system's Bluetooth "
+"settings. If it is not listed, put the headset in pairing mode first."
+msgstr ""
+"O app consegue mudar os ajustes do fone, mas ele não está conectado a este "
+"computador para áudio. Para ouvir, conecte o fone nos ajustes de Bluetooth "
+"do sistema. Se ele não aparecer na lista, coloque-o antes em modo de "
+"pareamento."
+
+#: ui/labels.slint:82
 msgid "None"
 msgstr "Nenhuma"
 
-#: ui/labels.slint:67
+#: ui/labels.slint:83
 msgid "Play / Pause"
 msgstr "Reproduzir / pausar"
 
-#: ui/labels.slint:68
+#: ui/labels.slint:84
 msgid "Previous track"
 msgstr "Faixa anterior"
 
-#: ui/labels.slint:69
+#: ui/labels.slint:85
 msgid "Next track"
 msgstr "Próxima faixa"
 
-#: ui/labels.slint:70
+#: ui/labels.slint:86
 msgid "Voice assistant"
 msgstr "Assistente de voz"
 
-#: ui/labels.slint:71
+#: ui/labels.slint:87
 msgid "Volume up"
 msgstr "Aumentar volume"
 
-#: ui/labels.slint:72
+#: ui/labels.slint:88
 msgid "Volume down"
 msgstr "Diminuir volume"
 
-#: ui/labels.slint:73 ui/pages/sound.slint:117
+#: ui/labels.slint:89 ui/pages/sound.slint:117
 msgid "Game mode"
 msgstr "Modo jogo"
 
-#: ui/labels.slint:74
+#: ui/labels.slint:90
 msgid "Noise control"
 msgstr "Controle de ruído"
 
-#: ui/labels.slint:79
+#: ui/labels.slint:95
 msgid "Single tap"
 msgstr "Um toque"
 
-#: ui/labels.slint:82
+#: ui/labels.slint:98
 msgid "Double tap"
 msgstr "Dois toques"
 
-#: ui/labels.slint:85
+#: ui/labels.slint:101
 msgid "Triple tap"
 msgstr "Três toques"
 
-#: ui/labels.slint:88
+#: ui/labels.slint:104
 msgid "Quadruple tap"
 msgstr "Quatro toques"
 
-#: ui/labels.slint:91
+#: ui/labels.slint:107
 msgid "Press and hold"
 msgstr "Tocar e segurar"
 
-#: ui/labels.slint:93
+#: ui/labels.slint:109
 msgid "Action {}"
 msgstr "Ação {}"
 
-#: ui/labels.slint:98
+#: ui/labels.slint:114
 msgid "Default"
 msgstr "Padrão"
 
-#: ui/labels.slint:99
+#: ui/labels.slint:115
 msgid "Pop"
 msgstr "Pop"
 
-#: ui/labels.slint:100
+#: ui/labels.slint:116
 msgid "Bass boost"
 msgstr "Graves reforçados"
 
-#: ui/labels.slint:101
+#: ui/labels.slint:117
 msgid "Rock"
 msgstr "Rock"
 
-#: ui/labels.slint:102
+#: ui/labels.slint:118
 msgid "Soft"
 msgstr "Suave"
 
-#: ui/labels.slint:103
+#: ui/labels.slint:119
 msgid "Classical"
 msgstr "Clássico"
 
-#: ui/labels.slint:104
+#: ui/labels.slint:120
 msgid "Spatial sound"
 msgstr "Som espacial"
 
-#: ui/labels.slint:105
+#: ui/labels.slint:121
 msgid "Custom"
 msgstr "Personalizado"
 

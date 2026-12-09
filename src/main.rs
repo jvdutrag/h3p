@@ -1,5 +1,6 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod audio_link;
 mod ble;
 mod controller;
 mod diag;
@@ -221,12 +222,45 @@ fn main() -> anyhow::Result<()> {
             tracing::warn!("System menu unavailable: {e}");
         }
     });
+    let _audio_poll = watch_audio_link(&ui);
     slint::run_event_loop()?;
 
     focus_tx.send_replace(false);
     let _ = cmd_tx.send((ui_bridge::next_revision(), UiCmd::Shutdown));
     let _ = done_rx.recv_timeout(Duration::from_secs(3));
     Ok(())
+}
+
+/// Polls whether the headset's audio link is connected to this computer.
+fn watch_audio_link(ui: &MainWindow) -> slint::Timer {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let in_flight = Arc::new(AtomicBool::new(false));
+    let weak = ui.as_weak();
+    let timer = slint::Timer::default();
+    timer.start(
+        slint::TimerMode::Repeated,
+        Duration::from_secs(3),
+        move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let mac = ui.global::<AppState>().get_mac().to_string();
+            if mac == "—" || in_flight.swap(true, Ordering::SeqCst) {
+                return;
+            }
+            let (weak, in_flight) = (weak.clone(), in_flight.clone());
+            std::thread::spawn(move || {
+                let link = match audio_link::query(&mac) {
+                    audio_link::AudioLink::Unknown => AudioLink::Unknown,
+                    audio_link::AudioLink::Connected => AudioLink::Connected,
+                    audio_link::AudioLink::Disconnected => AudioLink::Disconnected,
+                };
+                in_flight.store(false, Ordering::SeqCst);
+                let _ = weak.upgrade_in_event_loop(move |ui| {
+                    ui.global::<AppState>().set_audio_link(link);
+                });
+            });
+        },
+    );
+    timer
 }
 
 /// Applies the saved preferences and wires up the settings page controls.

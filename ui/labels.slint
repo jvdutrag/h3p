@@ -3,7 +3,10 @@ import { Theme } from "theme.slint";
 
 // Textos derivados do estado, traduzidos na interface.
 export global Labels {
-    public pure function status(c: ConnState) -> string {
+    public pure function status(c: ConnState, audio-missing: bool) -> string {
+        if (audio-missing) {
+            return @tr("Found · no audio");
+        }
         if (c == ConnState.scanning) {
             return @tr("Searching for the headset…");
         }
@@ -44,7 +47,20 @@ export global Labels {
         return @tr("Connecting to the headset. Make sure it is on and nearby; settings appear as soon as they are read.");
     }
 
-    public pure function status-color(c: ConnState) -> color {
+    public pure function audio-hint() -> string {
+        if (Platform.os == OperatingSystemType.macos) {
+            return @tr("The app can change the headset's settings, but the headset is not connected to this Mac for audio. To listen, open System Settings › Bluetooth and connect it. If it is not listed, put the headset in pairing mode first.");
+        }
+        if (Platform.os == OperatingSystemType.windows) {
+            return @tr("The app can change the headset's settings, but the headset is not connected to this PC for audio. To listen, open Settings › Bluetooth & devices and connect it. If it is not listed, put the headset in pairing mode first.");
+        }
+        return @tr("The app can change the headset's settings, but the headset is not connected to this computer for audio. To listen, connect it in your system's Bluetooth settings. If it is not listed, put the headset in pairing mode first.");
+    }
+
+    public pure function status-color(c: ConnState, audio-missing: bool) -> color {
+        if (audio-missing) {
+            return Theme.warning;
+        }
         if (c == ConnState.ready || c == ConnState.standby) {
             return Theme.success;
         }

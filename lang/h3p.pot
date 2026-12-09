@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: h3p VERSION\n"
-"POT-Creation-Date: 2026-12-09 19:36+0000\n"
+"POT-Creation-Date: 2026-12-09 20:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -105,152 +105,177 @@ msgid "Cancel"
 msgstr ""
 
 #: ui/labels.slint:8
-msgid "Searching for the headset…"
+msgid "Found · no audio"
 msgstr ""
 
 #: ui/labels.slint:11
-msgid "Connecting…"
+msgid "Searching for the headset…"
 msgstr ""
 
 #: ui/labels.slint:14
-msgid "Initializing…"
+msgid "Connecting…"
 msgstr ""
 
 #: ui/labels.slint:17
-msgid "Syncing…"
+msgid "Initializing…"
 msgstr ""
 
 #: ui/labels.slint:20
-msgid "Connected"
+msgid "Syncing…"
 msgstr ""
 
 #: ui/labels.slint:23
-msgid "Connected · idle"
+msgid "Connected"
 msgstr ""
 
 #: ui/labels.slint:26
-msgid "Reconnecting…"
+msgid "Connected · idle"
 msgstr ""
 
 #: ui/labels.slint:29
-msgid "Paused in background"
+msgid "Reconnecting…"
 msgstr ""
 
 #: ui/labels.slint:32
+msgid "Paused in background"
+msgstr ""
+
+#: ui/labels.slint:35
 msgid "Connection error"
 msgstr ""
 
-#: ui/labels.slint:34
+#: ui/labels.slint:37
 msgid "Disconnected"
 msgstr ""
 
-#: ui/labels.slint:39
+#: ui/labels.slint:42
 msgid ""
 "The connection pauses while this window is in the background, so other "
 "devices such as your phone can connect. Click this window to reconnect."
 msgstr ""
 
-#: ui/labels.slint:42
+#: ui/labels.slint:45
 msgid ""
 "Could not reach the headset ({}). Make sure it is on, nearby and not "
 "connected to another app, then click this window again."
 msgstr ""
 
-#: ui/labels.slint:44
+#: ui/labels.slint:47
 msgid ""
 "Connecting to the headset. Make sure it is on and nearby; settings appear as "
 "soon as they are read."
 msgstr ""
 
-#: ui/labels.slint:66
-msgid "None"
+#: ui/labels.slint:52
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this Mac for audio. To listen, open System Settings › Bluetooth and "
+"connect it. If it is not listed, put the headset in pairing mode first."
 msgstr ""
 
-#: ui/labels.slint:67
-msgid "Play / Pause"
+#: ui/labels.slint:55
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this PC for audio. To listen, open Settings › Bluetooth & devices and "
+"connect it. If it is not listed, put the headset in pairing mode first."
 msgstr ""
 
-#: ui/labels.slint:68
-msgid "Previous track"
-msgstr ""
-
-#: ui/labels.slint:69
-msgid "Next track"
-msgstr ""
-
-#: ui/labels.slint:70
-msgid "Voice assistant"
-msgstr ""
-
-#: ui/labels.slint:71
-msgid "Volume up"
-msgstr ""
-
-#: ui/labels.slint:72
-msgid "Volume down"
-msgstr ""
-
-#: ui/labels.slint:73 ui/pages/sound.slint:117
-msgid "Game mode"
-msgstr ""
-
-#: ui/labels.slint:74
-msgid "Noise control"
-msgstr ""
-
-#: ui/labels.slint:79
-msgid "Single tap"
+#: ui/labels.slint:57
+msgid ""
+"The app can change the headset's settings, but the headset is not connected "
+"to this computer for audio. To listen, connect it in your system's Bluetooth "
+"settings. If it is not listed, put the headset in pairing mode first."
 msgstr ""
 
 #: ui/labels.slint:82
-msgid "Double tap"
+msgid "None"
+msgstr ""
+
+#: ui/labels.slint:83
+msgid "Play / Pause"
+msgstr ""
+
+#: ui/labels.slint:84
+msgid "Previous track"
 msgstr ""
 
 #: ui/labels.slint:85
-msgid "Triple tap"
+msgid "Next track"
+msgstr ""
+
+#: ui/labels.slint:86
+msgid "Voice assistant"
+msgstr ""
+
+#: ui/labels.slint:87
+msgid "Volume up"
 msgstr ""
 
 #: ui/labels.slint:88
-msgid "Quadruple tap"
+msgid "Volume down"
 msgstr ""
 
-#: ui/labels.slint:91
-msgid "Press and hold"
+#: ui/labels.slint:89 ui/pages/sound.slint:117
+msgid "Game mode"
 msgstr ""
 
-#: ui/labels.slint:93
-msgid "Action {}"
+#: ui/labels.slint:90
+msgid "Noise control"
+msgstr ""
+
+#: ui/labels.slint:95
+msgid "Single tap"
 msgstr ""
 
 #: ui/labels.slint:98
-msgid "Default"
-msgstr ""
-
-#: ui/labels.slint:99
-msgid "Pop"
-msgstr ""
-
-#: ui/labels.slint:100
-msgid "Bass boost"
+msgid "Double tap"
 msgstr ""
 
 #: ui/labels.slint:101
-msgid "Rock"
-msgstr ""
-
-#: ui/labels.slint:102
-msgid "Soft"
-msgstr ""
-
-#: ui/labels.slint:103
-msgid "Classical"
+msgid "Triple tap"
 msgstr ""
 
 #: ui/labels.slint:104
+msgid "Quadruple tap"
+msgstr ""
+
+#: ui/labels.slint:107
+msgid "Press and hold"
+msgstr ""
+
+#: ui/labels.slint:109
+msgid "Action {}"
+msgstr ""
+
+#: ui/labels.slint:114
+msgid "Default"
+msgstr ""
+
+#: ui/labels.slint:115
+msgid "Pop"
+msgstr ""
+
+#: ui/labels.slint:116
+msgid "Bass boost"
+msgstr ""
+
+#: ui/labels.slint:117
+msgid "Rock"
+msgstr ""
+
+#: ui/labels.slint:118
+msgid "Soft"
+msgstr ""
+
+#: ui/labels.slint:119
+msgid "Classical"
+msgstr ""
+
+#: ui/labels.slint:120
 msgid "Spatial sound"
 msgstr ""
 
-#: ui/labels.slint:105
+#: ui/labels.slint:121
 msgid "Custom"
 msgstr ""
 

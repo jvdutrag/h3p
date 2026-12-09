@@ -48,6 +48,13 @@ objc2-app-kit = { version = "0.3", default-features = false, features = [
 objc2-foundation = { version = "0.3", default-features = false, features = [
     "NSString",
 ] }
+objc2-io-bluetooth = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "objc2",
+    "objc2-foundation",
+    "IOBluetoothDevice",
+    "IOBluetoothObject",
+] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["test-util"] }

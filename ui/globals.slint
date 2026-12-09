@@ -1,5 +1,8 @@
 export enum ConnState { idle, scanning, connecting, init, syncing, ready, reconnecting, released, standby, error }
 
+// Classic Bluetooth (audio) link to this computer, separate from the app's BLE session.
+export enum AudioLink { unknown, connected, disconnected }
+
 export struct KeySlot { label: string, key: int, action: int, function-index: int }
 
 export global AppState {
@@ -11,6 +14,8 @@ export global AppState {
     in property <bool> battery-charging;
     in property <string> firmware: "—";
     in property <string> mac: "—";
+    in property <AudioLink> audio-link;
+    out property <bool> audio-missing: can-edit && audio-link == AudioLink.disconnected;
     in property <bool> busy;
 
     in-out property <int> anc-index;

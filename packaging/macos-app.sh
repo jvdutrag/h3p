@@ -5,7 +5,9 @@
 # It is not a Developer ID signature, and the app is not notarized.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source "$HOME/.cargo/env" 2>/dev/null || true
+if [ -n "${HOME:-}" ] && [ -f "$HOME/.cargo/env" ]; then
+  source "$HOME/.cargo/env"
+fi
 
 bin="${1:?path to the h3p binary}"
 version=$(python3 packaging/release_meta.py version)

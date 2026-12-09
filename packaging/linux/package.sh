@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 bin="${1:?path to the h3p binary}"
+bin_abs=$(realpath "$bin")
 version=$(python3 packaging/release_meta.py version)
 rpm_version=${version//-/\~}
 triple=$(rustc -vV | sed -n 's/^host: //p')
@@ -34,7 +35,9 @@ cp LICENSE "$notices" packaging/linux/h3p.desktop "dist/$bundle/"
 tar -czf "dist/${bundle}.tar.gz" -C dist "$bundle"
 rm -rf "dist/$bundle"
 
-shlibs=$(dpkg-shlibdeps -O "$bin" | sed -n 's/^shlibs:Depends=//p')
+mkdir -p "$work/shlibs/debian"
+printf 'Source: h3p\n\nPackage: h3p\n' >"$work/shlibs/debian/control"
+shlibs=$(cd "$work/shlibs" && dpkg-shlibdeps -O "$bin_abs" | sed -n 's/^shlibs:Depends=//p')
 manual="bluez, libfontconfig1, libxkbcommon0, libx11-6, libxcursor1, libxrandr2, libxi6, libgl1"
 if [ -n "$shlibs" ]; then
   depends="${shlibs}, ${manual}"

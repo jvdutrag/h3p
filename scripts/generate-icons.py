@@ -15,8 +15,8 @@ def render(margin: float) -> Image.Image:
     S = N * SS
     m = int(S * margin)
     body = S - 2 * m
-    # Gradient 135deg: #4353e6 -> darker, like the sidebar card.
-    c0, c1 = (0x6a, 0x7b, 0xff), (0x2c, 0x38, 0xa8)
+    # Gradient 135deg: #ffad00 -> darker, like the sidebar card.
+    c0, c1 = (0xff, 0xc2, 0x3d), (0xd6, 0x8a, 0x00)
     grad = Image.new("RGB", (body, body))
     px = grad.load()
     for y in range(body):

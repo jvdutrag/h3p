@@ -18,7 +18,7 @@ Download the file for your system from the [latest release](../../releases/lates
 | System                                     | File                                                      | Tested with the headphones |
 | ------------------------------------------ | --------------------------------------------------------- | :------------------------: |
 | 🍎 **macOS** 11+ (Apple silicon and Intel) | `H3P-<version>-macos-universal.dmg`                       |             ✅             |
-| 🪟 **Windows** 10+ 64-bit                  | `H3P-<version>-windows-x64-setup.exe` or `…-portable.zip` |       ⚠️ Not tested        |
+| 🪟 **Windows** 10+ 64-bit                  | `H3P-<version>-windows-x64-setup.exe` or `…-portable.zip` |             ✅             |
 | 🐧 **Linux** x86_64 / aarch64              | `.deb`, `.rpm` or `.tar.gz`                               |       ⚠️ Not tested        |
 
 - **macOS:** open the `.dmg` and drag `H3P.app` to Applications. The app is not notarized: on first launch, right-click → **Open** (or System Settings → Privacy & Security → **Open Anyway**). Allow Bluetooth access when asked.

@@ -37,7 +37,7 @@ o fone, e nada disso é necessário para configurá-lo.
 | Sistema | Arquivo da release | Situação |
 | ------- | ------------------ | -------- |
 | **macOS** 11 ou mais recente (Apple silicon e Intel) | `H3P-<versão>-macos-universal.dmg` | Desenvolvido e testado com o fone real |
-| **Windows** 10 ou mais recente, 64 bits | `H3P-<versão>-windows-x64-setup.exe` e `…-portable.zip` | Compilado e empacotado. **Não testado** com o fone |
+| **Windows** 10 ou mais recente, 64 bits | `H3P-<versão>-windows-x64-setup.exe` e `…-portable.zip` | Testado com o fone real |
 | **Linux** x86_64 e aarch64 | `.deb`, `.rpm` e `.tar.gz` | Compilado no Ubuntu 22.04. **Não testado** com o fone |
 
 Os pacotes de Linux rodam no Ubuntu 22.04 ou mais recente, Debian 12 ou mais recente, Fedora 36 ou mais recente, e no Arch

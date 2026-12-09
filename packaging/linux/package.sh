@@ -36,7 +36,7 @@ tar -czf "dist/${bundle}.tar.gz" -C dist "$bundle"
 rm -rf "dist/$bundle"
 
 mkdir -p "$work/shlibs/debian"
-printf 'Source: h3p\n\nPackage: h3p\n' >"$work/shlibs/debian/control"
+printf 'Source: h3p\n\nPackage: h3p\nArchitecture: %s\n' "$deb_arch" >"$work/shlibs/debian/control"
 shlibs=$(cd "$work/shlibs" && dpkg-shlibdeps -O "$bin_abs" | sed -n 's/^shlibs:Depends=//p')
 manual="bluez, libfontconfig1, libxkbcommon0, libx11-6, libxcursor1, libxrandr2, libxi6, libgl1"
 if [ -n "$shlibs" ]; then

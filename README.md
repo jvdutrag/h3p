@@ -11,68 +11,51 @@ engineering and documented in [docs/reverse-engineering.md](docs/reverse-enginee
 > Independent project, **not affiliated with QCY or JieLi**. It was made for a single model (QCY H3 Pro, firmware 2.4.0).
 > Use at your own risk: the app writes settings to the headphones' memory.
 
-## What it does
-
-| Tab / location | Function                                                                                                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ANC**        | Mode (normal, transparency, noise cancellation, adaptive) and level (noise, travel, indoor)                                                                                            |
-| **EQ**         | Headphone presets (Default, Popular, Heavy Bass, Rock, Soft, Classical, Spatial Sound) and a manual 10-band EQ (−8…+8 dB), with the master gain computed the way the official app does |
-| **Keys**       | Remaps the keys: volume −/+ (single press and hold) and multifunction (1 to 4 presses and hold)                                                                                        |
-| **General**    | Game mode, left/right balance, BLE name, prompt volume, power off after disconnect, scheduled power off, prompt language                                                               |
-| **Advanced ⚠** | LDAC, dual connection and sleep mode (all ask for confirmation)                                                                                                                        |
-| **Tray icon**  | Switches the ANC mode without opening the window (menu bar on macOS, notification area on Windows and Linux)                                                                           |
-
-It also shows the battery level and follows changes made with the headphones' physical button (ANC and game mode).
-
-### Operations that ask for confirmation
-
-LDAC, dual connection and Spatial Sound **restart the headphones** (they come back in 10–20 s and the app reconnects). Sleep mode
-**locks all buttons**, including the power button. The way out is to disable it in the app or plug in the charging cable and unplug it.
-
-### What it deliberately does not do
-
-Firmware update (OTA), factory reset, restore defaults and clearing pairings. These operations can brick the headphones,
-and none of them is needed to configure them.
-
-## Supported systems
-
-| System                                          | Release file                                               | Status                                                    |
-| ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- |
-| **macOS** 11 or newer (Apple silicon and Intel) | `H3P-<version>-macos-universal.dmg`                        | Developed and tested with the real headphones             |
-| **Windows** 10 or newer, 64-bit                 | `H3P-<version>-windows-x64-setup.exe` and `…-portable.zip` | Built and packaged. **Not tested** with the headphones    |
-| **Linux** x86_64 and aarch64                    | `.deb`, `.rpm` and `.tar.gz`                               | Built on Ubuntu 22.04. **Not tested** with the headphones |
-
-The Linux packages run on Ubuntu 22.04 or newer, Debian 12 or newer, Fedora 36 or newer, and current Arch (from the `.tar.gz`).
-Requirements: Bluetooth with BLE support. On macOS, the app needs permission under System Settings → Privacy & Security →
-Bluetooth. Without it, the app shows "no Bluetooth access" after 10 s.
-
 ## Install
 
-Download the files from the GitHub release. Publishing a release builds them and attaches them; the assets show up when the
-Release workflow finishes.
+Download the file for your system from the [latest release](../../releases/latest).
 
-**macOS.** Open the `.dmg` and drag `H3P.app` to Applications. The app is signed ad hoc and is not notarized, so the first
-launch is confirmed from the context menu (Open), or afterwards under Privacy & Security → Open Anyway.
+| System                                     | File                                                      | Tested with the headphones |
+| ------------------------------------------ | --------------------------------------------------------- | :------------------------: |
+| 🍎 **macOS** 11+ (Apple silicon and Intel) | `H3P-<version>-macos-universal.dmg`                       |             ✅             |
+| 🪟 **Windows** 10+ 64-bit                  | `H3P-<version>-windows-x64-setup.exe` or `…-portable.zip` |       ⚠️ Not tested        |
+| 🐧 **Linux** x86_64 / aarch64              | `.deb`, `.rpm` or `.tar.gz`                               |       ⚠️ Not tested        |
 
-**Windows.** Run the setup exe, or unzip the portable zip and run `h3p.exe`. SmartScreen warns because the exe is not
-signed with a Microsoft certificate: More info → Run anyway. The portable zip needs no installer and no extra runtime.
+- **macOS:** open the `.dmg` and drag `H3P.app` to Applications. The app is not notarized: on first launch, right-click → **Open** (or System Settings → Privacy & Security → **Open Anyway**). Allow Bluetooth access when asked.
+- **Windows:** run the setup, or unzip the portable zip and run `h3p.exe`. If SmartScreen warns: **More info → Run anyway**.
+- **Linux:** `sudo apt install ./h3p_<version>-1_<arch>.deb` (Debian/Ubuntu) or `sudo dnf install ./h3p-<version>-1.<arch>.rpm` (Fedora). On Arch and others, unpack the `.tar.gz`, install `bluez` and run `./h3p`.
 
-**Linux.** On Debian, Ubuntu and derivatives:
+Requires Bluetooth with BLE. Linux packages target Ubuntu 22.04+, Debian 12+ and Fedora 36+. The tray icon on GNOME needs the AppIndicator extension.
 
-```bash
-sudo apt install ./h3p_<version>-1_<arch>.deb
-```
+## What it does
 
-On Fedora:
+| Page                 | Feature                                                                           | Supported |
+| -------------------- | --------------------------------------------------------------------------------- | :-------: |
+| 🎧 **Sound**         | Listening mode: noise cancellation, transparency, off                             |    ✅     |
+|                      | Noise cancellation type: adaptive, noisy places, commute, indoors, wind reduction |    ✅     |
+|                      | Cancellation intensity (low, medium, high)                                        |    ✅     |
+|                      | Game mode (low latency)                                                           |    ✅     |
+| 🎚️ **Equalizer**     | Presets: Default, Popular, Heavy Bass, Rock, Soft, Classical, Spatial Sound       |    ✅     |
+|                      | Custom 10-band EQ (−8…+8 dB) with master gain                                     |    ✅     |
+| 🕹️ **Controls**      | Remap the multifunction, volume + and volume − buttons                            |    ✅     |
+| ⚙️ **Settings**      | Left/right balance                                                                |    ✅     |
+|                      | Voice prompt volume and language (English, Chinese)                               |    ✅     |
+|                      | Auto power off and sleep timer                                                    |    ✅     |
+|                      | Headset name (BLE)                                                                |    ✅     |
+|                      | Battery, firmware and Bluetooth address                                           |    ✅     |
+| ⚠️ **Advanced**      | LDAC high-resolution audio 🔄                                                     |    ✅     |
+|                      | Dual connection 🔄                                                                |    ✅     |
+|                      | Sleep mode 🔒                                                                     |    ✅     |
+| 🖥️ **App**           | Menu bar / system tray to switch the listening mode                               |    ✅     |
+|                      | Language (English, Português), light/dark theme                                   |    ✅     |
+|                      | Follows changes made with the headset buttons                                     |    ✅     |
+| 🚫 **Not supported** | Firmware update (OTA)                                                             |    ❌     |
+|                      | Factory reset / restore defaults                                                  |    ❌     |
+|                      | Clearing pairings                                                                 |    ❌     |
 
-```bash
-sudo dnf install ./h3p-<version>-1.<arch>.rpm
-```
-
-`<arch>` is `amd64` / `x86_64` or `arm64` / `aarch64`. The package installs `h3p` and pulls in BlueZ plus the desktop
-libraries. For Arch and other distributions, unpack the `.tar.gz` and run `./h3p` after installing BlueZ (`bluez`),
-D-Bus, Wayland, fontconfig, libxkbcommon, the X11 client libraries and libglvnd. The tray icon uses StatusNotifierItem
-(KDE has it; GNOME usually needs the AppIndicator extension).
+🔄 Restarts the headphones (they come back in 10–20 s and the app reconnects). Spatial Sound also restarts them.
+🔒 Locks every button, including power. Turn it off in the app, or plug in and unplug the charging cable.
+All of these ask for confirmation. The ❌ items are left out on purpose: they can brick the headphones and are not needed to configure them.
 
 ## Releases
 

@@ -38,7 +38,7 @@ and none of them is needed to configure them.
 
 | System                                          | Release file                                               | Status                                                    |
 | ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- |
-| **macOS** 11 or newer (Apple silicon and Intel) | `H3P-<version>-macos-universal.zip`                        | Developed and tested with the real headphones             |
+| **macOS** 11 or newer (Apple silicon and Intel) | `H3P-<version>-macos-universal.dmg`                        | Developed and tested with the real headphones             |
 | **Windows** 10 or newer, 64-bit                 | `H3P-<version>-windows-x64-setup.exe` and `…-portable.zip` | Built and packaged. **Not tested** with the headphones    |
 | **Linux** x86_64 and aarch64                    | `.deb`, `.rpm` and `.tar.gz`                               | Built on Ubuntu 22.04. **Not tested** with the headphones |
 
@@ -51,7 +51,7 @@ Bluetooth. Without it, the app shows "no Bluetooth access" after 10 s.
 Download the files from the GitHub release. Publishing a release builds them and attaches them; the assets show up when the
 Release workflow finishes.
 
-**macOS.** Unzip and move `H3P.app` to Applications. The app is signed ad hoc and is not notarized, so the first
+**macOS.** Open the `.dmg` and drag `H3P.app` to Applications. The app is signed ad hoc and is not notarized, so the first
 launch is confirmed from the context menu (Open), or afterwards under Privacy & Security → Open Anyway.
 
 **Windows.** Run the setup exe, or unzip the portable zip and run `h3p.exe`. SmartScreen warns because the exe is not

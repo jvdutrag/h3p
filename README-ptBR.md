@@ -36,7 +36,7 @@ o fone, e nada disso é necessário para configurá-lo.
 
 | Sistema | Arquivo da release | Situação |
 | ------- | ------------------ | -------- |
-| **macOS** 11 ou mais recente (Apple silicon e Intel) | `H3P-<versão>-macos-universal.zip` | Desenvolvido e testado com o fone real |
+| **macOS** 11 ou mais recente (Apple silicon e Intel) | `H3P-<versão>-macos-universal.dmg` | Desenvolvido e testado com o fone real |
 | **Windows** 10 ou mais recente, 64 bits | `H3P-<versão>-windows-x64-setup.exe` e `…-portable.zip` | Compilado e empacotado. **Não testado** com o fone |
 | **Linux** x86_64 e aarch64 | `.deb`, `.rpm` e `.tar.gz` | Compilado no Ubuntu 22.04. **Não testado** com o fone |
 
@@ -49,7 +49,7 @@ Sistema → Privacidade e Segurança → Bluetooth. Sem ela, o app mostra "sem a
 Baixe os arquivos da release no GitHub. Publicar uma release compila e anexa esses arquivos; eles aparecem quando o
 workflow Release termina.
 
-**macOS.** Descompacte e mova `H3P.app` para Aplicativos. O app tem assinatura ad hoc e não é notarizado, então a
+**macOS.** Abra o `.dmg` e arraste `H3P.app` para Aplicativos. O app tem assinatura ad hoc e não é notarizado, então a
 primeira abertura é confirmada pelo menu de contexto (Abrir) ou, depois, em Privacidade e Segurança → Abrir Mesmo Assim.
 
 **Windows.** Execute o instalador ou descompacte o zip portátil e rode `h3p.exe`. O SmartScreen avisa porque o exe

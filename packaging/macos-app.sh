@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assembles the macOS app and the zip attached to a GitHub Release.
+# Assembles the macOS app and the disk image attached to a GitHub Release.
 # Info.plist carries NSBluetoothAlwaysUsageDescription: without it macOS kills the process on BLE.
 # The signature is ad hoc, so this Mac remembers the Bluetooth permission for this bundle id.
 # It is not a Developer ID signature, and the app is not notarized.
@@ -16,6 +16,7 @@ notices="$(mktemp)"
 trap 'rm -f "$notices"' EXIT
 
 python3 packaging/release_meta.py notices "$triple" >"$notices"
+chmod 644 "$notices"
 rm -rf "$stage"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin" "$app/Contents/MacOS/h3p"
@@ -49,6 +50,9 @@ PLIST
 xattr -cr "$app"
 codesign --force --deep --sign - "$app"
 codesign --verify --strict "$app"
-# --norsrc keeps Finder AppleDouble files (._*) out of the zip. The signature lives in the binary.
-ditto -c -k --norsrc --keepParent "$stage" "dist/H3P-${version}-macos-universal.zip"
-echo "OK: dist/H3P-${version}-macos-universal.zip"
+ln -s /Applications "$stage/Applications"
+dmg="dist/H3P-${version}-macos-universal.dmg"
+rm -f "$dmg"
+hdiutil create -volname "H3P" -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$dmg"
+hdiutil verify "$dmg"
+echo "OK: $dmg"

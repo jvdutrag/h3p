@@ -1,0 +1,89 @@
+import { AppState, Actions } from "../globals.slint";
+import { Theme } from "../theme.slint";
+import { Card, Chip, Banner, BannerKind, EqBand } from "../components.slint";
+import { Labels } from "../labels.slint";
+import { Page } from "page.slint";
+
+export component EqualizerPage inherits Page {
+    callback ask(int, int, string, string);
+
+    function pick(index: int) {
+        if (index == AppState.eq-preset-index) {
+            return;
+        }
+        if (index == 6 || AppState.eq-spatial-active) {
+            root.ask(3, index, @tr("Restart the headset?"), @tr("Turning Spatial sound on or off restarts the headset (about 10–20 s). The app reconnects on its own."));
+        } else {
+            AppState.eq-preset-index = index;
+            Actions.set-eq-preset(index);
+        }
+    }
+
+    Card {
+        title: @tr("Presets");
+        subtitle: @tr("Start from a sound profile, or drag the bands below for a custom curve.");
+        GridLayout {
+            spacing: 8px;
+            padding-bottom: 12px;
+            for name[i] in Labels.eq-presets: Chip {
+                col: mod(i, 4);
+                row: floor(i / 4);
+                text: i == 6 ? name + " ↻" : name;
+                selected: AppState.eq-preset-index == i;
+                enabled: AppState.can-edit && (i != 7 || AppState.eq-preset-index == 7);
+                clicked => {
+                    if (i != 7) {
+                        root.pick(i);
+                    }
+                }
+            }
+        }
+    }
+
+    if AppState.eq-spatial-active: Banner {
+        kind: BannerKind.warning;
+        text: @tr("Spatial sound is on. To edit the bands, choose another preset first (this restarts the headset).");
+    }
+
+    Card {
+        title: @tr("Custom equalizer");
+        subtitle: @tr("Drag a band, scroll over it or double-click to reset it to 0 dB. Changes apply as Custom.");
+        Rectangle {
+            height: 6px;
+        }
+        Rectangle {
+            height: 240px;
+            border-radius: Theme.radius-control;
+            background: Theme.inset-bg;
+            HorizontalLayout {
+                padding: 12px;
+                padding-top: 10px;
+                spacing: 2px;
+                for g[i] in AppState.eq-bands: EqBand {
+                    label: ["32", "64", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"][i];
+                    model-value: g;
+                    editable: AppState.can-edit && !AppState.eq-spatial-active;
+                    edited(x) => {
+                        g = x;
+                        Actions.set-eq-band(i, x);
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            padding-top: 8px;
+            padding-bottom: 10px;
+            Text {
+                text: @tr("Range −8 to +8 dB per band");
+                font-size: Theme.font-small;
+                color: Theme.text-tertiary;
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: @tr("Master gain: {}", AppState.eq-master);
+                font-size: Theme.font-small;
+                color: Theme.text-secondary;
+            }
+        }
+    }
+}

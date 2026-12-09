@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=H3P
+Comment=Configure QCY H3 Pro headphones
+Comment[pt_BR]=Configura o fone QCY H3 Pro
+Exec=h3p
+Icon=audio-headphones
+Terminal=false
+Categories=Audio;Settings;
+Keywords=h3p;qcy;headphones;bluetooth;anc;equalizer;
+StartupNotify=true

@@ -1,0 +1,84 @@
+import { ComboBox, Switch } from "std-widgets.slint";
+import { Prefs } from "../globals.slint";
+import { Theme } from "../theme.slint";
+import { Card, SettingRow, Segmented } from "../components.slint";
+import { Page } from "page.slint";
+
+export component SettingsPage inherits Page {
+    property <bool> macos: Platform.os == OperatingSystemType.macos;
+
+    Card {
+        title: @tr("General");
+        SettingRow {
+            icon: @image-url("../icons/globe.svg");
+            title: @tr("Language");
+            description: @tr("Language of this app. “System” follows your computer's settings.");
+            ComboBox {
+                min-width: 190px;
+                // Language names stay in their own language, untranslated.
+                model: [@tr("System"), "English", "Português (Brasil)"];
+                current-index <=> Prefs.language-index;
+                selected(s) => { Prefs.set-language(self.current-index); }
+            }
+        }
+        SettingRow {
+            icon: @image-url("../icons/theme.svg");
+            title: @tr("Appearance");
+            description: @tr("“System” follows the light or dark mode of your computer.");
+            Segmented {
+                options: [@tr("System"), @tr("Light"), @tr("Dark")];
+                current-index: Prefs.theme-index;
+                selected(i) => {
+                    Prefs.theme-index = i;
+                    Prefs.set-theme(i);
+                }
+            }
+        }
+        SettingRow {
+            icon: @image-url("../icons/menubar.svg");
+            title: root.macos ? @tr("Show in menu bar") : @tr("Show in system tray");
+            description: @tr("Quick access to the listening mode without opening this window.");
+            divider: false;
+            Switch {
+                checked <=> Prefs.show-tray-icon;
+                toggled => { Prefs.set-show-tray-icon(self.checked); }
+            }
+        }
+    }
+
+    Card {
+        title: @tr("About");
+        HorizontalLayout {
+            spacing: 12px;
+            padding-bottom: 14px;
+            Rectangle {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                background: @linear-gradient(135deg, Theme.accent 0%, Theme.accent.darker(0.35) 100%);
+                Image {
+                    source: @image-url("../icons/headphones.svg");
+                    width: 24px;
+                    height: 24px;
+                    colorize: Theme.on-accent;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 2px;
+                Text {
+                    text: "H3P";
+                    color: Theme.text;
+                    font-size: Theme.font-body;
+                    font-weight: 600;
+                }
+                Text {
+                    text: @tr("Version {} · For the QCY H3 Pro. Unofficial, not affiliated with QCY", Prefs.app-version);
+                    color: Theme.text-secondary;
+                    font-size: Theme.font-small;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

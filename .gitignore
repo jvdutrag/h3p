@@ -1,0 +1,13 @@
+# Cargo
+target/
+
+# Packaged apps
+dist/
+packaging/windows/staging/
+
+# Python packaging helper
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store

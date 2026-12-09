@@ -1,0 +1,128 @@
+import { Switch } from "std-widgets.slint";
+import { AppState, Actions } from "../globals.slint";
+import { Theme } from "../theme.slint";
+import { Card, ModeTile, Chip, Segmented, SettingRow } from "../components.slint";
+import { Page } from "page.slint";
+
+export component SoundPage inherits Page {
+    // anc-index: 0 normal, 1 transparency, 2 adaptive, 3 noise, 4 travel, 5 indoor, 6 wind
+    property <bool> anc-on: AppState.anc-index >= 2;
+    property <bool> has-level: AppState.anc-index >= 3 && AppState.anc-index <= 5;
+
+    function set-mode(index: int) {
+        if (index != AppState.anc-index) {
+            AppState.anc-index = index;
+            Actions.set-anc(index, AppState.anc-level);
+        }
+    }
+
+    Card {
+        title: @tr("Listening mode");
+        subtitle: @tr("Choose how much of the outside world you hear.");
+        HorizontalLayout {
+            spacing: 12px;
+            padding-bottom: 12px;
+            ModeTile {
+                horizontal-stretch: 1;
+                preferred-width: 100px;
+                icon: @image-url("../icons/mode-anc.svg");
+                title: @tr("Noise cancellation");
+                subtitle: @tr("Block out background noise");
+                selected: root.anc-on;
+                enabled: AppState.can-edit;
+                clicked => {
+                    if (!root.anc-on) {
+                        root.set-mode(2);
+                    }
+                }
+            }
+            ModeTile {
+                horizontal-stretch: 1;
+                preferred-width: 100px;
+                icon: @image-url("../icons/mode-transparency.svg");
+                title: @tr("Transparency");
+                subtitle: @tr("Hear voices and your surroundings");
+                selected: AppState.anc-index == 1;
+                enabled: AppState.can-edit;
+                clicked => { root.set-mode(1); }
+            }
+            ModeTile {
+                horizontal-stretch: 1;
+                preferred-width: 100px;
+                icon: @image-url("../icons/mode-off.svg");
+                title: @tr("Off");
+                subtitle: @tr("No processing, longest battery life");
+                selected: AppState.anc-index == 0;
+                enabled: AppState.can-edit;
+                clicked => { root.set-mode(0); }
+            }
+        }
+    }
+
+    if root.anc-on: Card {
+        title: @tr("Noise cancellation");
+        subtitle: @tr("Tune cancellation to where you are.");
+        FlexboxLayout {
+            spacing: 8px;
+            padding-bottom: 4px;
+            for item[i] in [
+                @tr("Adaptive"),
+                @tr("Noisy places"),
+                @tr("Commute"),
+                @tr("Indoors"),
+                @tr("Wind reduction"),
+            ]: Chip {
+                text: item;
+                selected: AppState.anc-index == i + 2;
+                enabled: AppState.can-edit;
+                clicked => { root.set-mode(i + 2); }
+            }
+        }
+        VerticalLayout {
+            padding-top: 2px;
+            padding-bottom: root.has-level ? 0px : 10px;
+            Text {
+                text: [
+                    @tr("Adjusts the strength automatically to the noise around you."),
+                    @tr("Maximum reduction for loud places such as planes or busy streets."),
+                    @tr("Optimized for the rumble of buses, trains and cars."),
+                    @tr("Gentle reduction for offices, libraries and home."),
+                    @tr("Reduces wind noise when you are outdoors."),
+                ][AppState.anc-index - 2];
+                color: Theme.text-secondary;
+                font-size: Theme.font-small;
+                wrap: word-wrap;
+            }
+        }
+        // The intensity only exists in the noise, travel and indoor modes.
+        if root.has-level: SettingRow {
+            title: @tr("Intensity");
+            enabled: AppState.can-edit;
+            divider: false;
+            Segmented {
+                options: [@tr("Low"), @tr("Medium"), @tr("High")];
+                current-index: AppState.anc-level;
+                enabled: AppState.can-edit;
+                selected(level) => {
+                    AppState.anc-level = level;
+                    Actions.set-anc(AppState.anc-index, level);
+                }
+            }
+        }
+    }
+
+    Card {
+        SettingRow {
+            icon: @image-url("../icons/gamepad.svg");
+            title: @tr("Game mode");
+            description: @tr("Lowers audio latency for games and video calls.");
+            enabled: AppState.can-edit;
+            divider: false;
+            Switch {
+                enabled: AppState.can-edit;
+                checked <=> AppState.game-mode;
+                toggled => { Actions.set-game-mode(self.checked); }
+            }
+        }
+    }
+}

@@ -1,0 +1,213 @@
+import { Button, ComboBox, Slider, LineEdit } from "std-widgets.slint";
+import { AppState, Actions } from "../globals.slint";
+import { Theme } from "../theme.slint";
+import { Card, SettingRow, Segmented, BatteryGauge } from "../components.slint";
+import { Page } from "page.slint";
+
+component InfoRow inherits VerticalLayout {
+    in property <string> label;
+    in property <string> value;
+    in property <bool> divider: true;
+    HorizontalLayout {
+        padding-top: 9px;
+        padding-bottom: 9px;
+        spacing: 12px;
+        Text {
+            text: root.label;
+            color: Theme.text-secondary;
+            font-size: Theme.font-body;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        @children
+        if root.value != "": Text {
+            text: root.value;
+            color: Theme.text;
+            font-size: Theme.font-body;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+    }
+    if root.divider: Rectangle {
+        height: 1px;
+        background: Theme.divider;
+    }
+}
+
+export component DevicePage inherits Page {
+    property <float> balance-slider-value: AppState.balance;
+    property <int> balance-percent: AppState.balance;
+    changed balance-percent => { root.balance-slider-value = root.balance-percent; }
+    property <bool> name-dirty: false;
+
+    Card {
+        title: @tr("Audio");
+        SettingRow {
+            icon: @image-url("../icons/balance.svg");
+            title: @tr("Left / right balance");
+            description: AppState.balance == 50 ? @tr("Centered") : @tr("{}% · 50% is centered", AppState.balance);
+            enabled: AppState.can-edit;
+            divider: false;
+            Button {
+                text: @tr("Center");
+                enabled: AppState.can-edit && AppState.balance != 50;
+                clicked => {
+                    AppState.balance = 50;
+                    Actions.set-balance(50);
+                }
+            }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            padding-left: 42px;
+            padding-bottom: 12px;
+            Text {
+                text: @tr("L");
+                color: Theme.text-secondary;
+                font-size: Theme.font-small;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+            Slider {
+                horizontal-stretch: 1;
+                minimum: 0;
+                maximum: 100;
+                step: 1;
+                enabled: AppState.can-edit;
+                value <=> root.balance-slider-value;
+                changed(v) => {
+                    AppState.balance = round(v);
+                    Actions.set-balance(round(v));
+                }
+            }
+            Text {
+                text: @tr("R");
+                color: Theme.text-secondary;
+                font-size: Theme.font-small;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    Card {
+        title: @tr("Voice prompts");
+        SettingRow {
+            icon: @image-url("../icons/speaker.svg");
+            title: @tr("Prompt volume");
+            enabled: AppState.can-edit;
+            Segmented {
+                options: [@tr("Low"), @tr("Medium"), @tr("High")];
+                current-index: AppState.prompt-volume-index;
+                enabled: AppState.can-edit;
+                selected(i) => {
+                    AppState.prompt-volume-index = i;
+                    Actions.set-prompt-volume(i);
+                }
+            }
+        }
+        SettingRow {
+            icon: @image-url("../icons/globe.svg");
+            title: @tr("Prompt language");
+            description: @tr("Language of the headset's spoken announcements.");
+            enabled: AppState.can-edit;
+            divider: false;
+            Segmented {
+                options: [@tr("English"), @tr("Chinese")];
+                current-index: AppState.language-index;
+                enabled: AppState.can-edit;
+                selected(i) => {
+                    AppState.language-index = i;
+                    Actions.set-language(i);
+                }
+            }
+        }
+    }
+
+    Card {
+        title: @tr("Power");
+        SettingRow {
+            icon: @image-url("../icons/power.svg");
+            title: @tr("Auto power off");
+            description: @tr("Turns the headset off when no device is connected.");
+            enabled: AppState.can-edit;
+            ComboBox {
+                min-width: 150px;
+                enabled: AppState.can-edit;
+                model: [@tr("After 5 min"), @tr("After 10 min"), @tr("After 30 min"), @tr("After 60 min"), @tr("Never")];
+                current-index <=> AppState.auto-off-index;
+                selected(s) => { Actions.set-auto-off(self.current-index); }
+            }
+        }
+        SettingRow {
+            icon: @image-url("../icons/timer.svg");
+            title: @tr("Sleep timer");
+            description: @tr("Turns the headset off once the chosen time has passed.");
+            enabled: AppState.can-edit;
+            divider: false;
+            ComboBox {
+                min-width: 150px;
+                enabled: AppState.can-edit;
+                model: [@tr("Off"), @tr("15 min"), @tr("30 min"), @tr("60 min"), @tr("90 min")];
+                current-index <=> AppState.shutdown-index;
+                selected(s) => { Actions.set-shutdown(self.current-index); }
+            }
+        }
+    }
+
+    Card {
+        title: @tr("Headset name");
+        subtitle: @tr("Name shown when the headset is advertised over Bluetooth.");
+        HorizontalLayout {
+            spacing: 8px;
+            padding-bottom: 12px;
+            LineEdit {
+                horizontal-stretch: 1;
+                enabled: AppState.can-edit;
+                placeholder-text: @tr("Headset name");
+                text <=> AppState.ble-name;
+                edited(value) => {
+                    self.text = Actions.limit-ble-name(value);
+                    root.name-dirty = true;
+                }
+                accepted(value) => {
+                    root.name-dirty = false;
+                    Actions.set-ble-name(AppState.ble-name);
+                }
+            }
+            Button {
+                text: @tr("Save");
+                primary: root.name-dirty;
+                enabled: AppState.can-edit && AppState.ble-name != "";
+                clicked => {
+                    root.name-dirty = false;
+                    Actions.set-ble-name(AppState.ble-name);
+                }
+            }
+        }
+    }
+
+    Card {
+        title: @tr("About this headset");
+        InfoRow {
+            label: @tr("Name");
+            value: AppState.device-name;
+        }
+        InfoRow {
+            label: @tr("Battery");
+            BatteryGauge {
+                level: AppState.battery-level;
+                charging: AppState.battery-charging;
+            }
+        }
+        InfoRow {
+            label: @tr("Firmware");
+            value: AppState.firmware;
+        }
+        InfoRow {
+            label: @tr("Bluetooth address");
+            value: AppState.mac;
+            divider: false;
+        }
+    }
+}

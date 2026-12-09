@@ -1,0 +1,640 @@
+import { Button } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+
+export component Icon inherits Image {
+    in property <color> tint: Theme.text;
+    width: 18px;
+    height: 18px;
+    colorize: root.tint;
+}
+
+// Icon inside a rounded square, used at the left of the setting rows.
+export component IconBadge inherits Rectangle {
+    in property <image> icon;
+    in property <color> tint: Theme.accent;
+    in property <color> fill: Theme.accent-soft;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: root.fill;
+    Icon {
+        source: root.icon;
+        tint: root.tint;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+export component Card inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    background: Theme.card-bg;
+    border-radius: Theme.radius-card;
+    border-width: 1px;
+    border-color: Theme.card-border;
+    drop-shadow-blur: Theme.dark ? 0px : 6px;
+    drop-shadow-offset-y: 1px;
+    drop-shadow-color: #0000000a;
+
+    VerticalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: root.title == "" ? 6px : 14px;
+        padding-bottom: 6px;
+        if root.title != "": Text {
+            text: root.title;
+            color: Theme.text;
+            font-size: Theme.font-heading;
+            font-weight: 600;
+        }
+        if root.subtitle != "": VerticalLayout {
+            padding-top: 2px;
+            Text {
+                text: root.subtitle;
+                color: Theme.text-secondary;
+                font-size: Theme.font-small;
+                wrap: word-wrap;
+            }
+        }
+        if root.title != "": Rectangle {
+            height: 8px;
+        }
+        @children
+    }
+}
+
+export component Divider inherits Rectangle {
+    height: 1px;
+    background: Theme.divider;
+}
+
+// Setting row: optional icon, title, description and the control on the right.
+export component SettingRow inherits VerticalLayout {
+    in property <string> title;
+    in property <string> description;
+    in property <image> icon;
+    in property <bool> divider: true;
+    in property <bool> enabled: true;
+    in property <bool> danger;
+
+    HorizontalLayout {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        spacing: 12px;
+        if root.icon.width > 0: VerticalLayout {
+            alignment: center;
+            IconBadge {
+                icon: root.icon;
+                tint: root.danger ? Theme.danger : Theme.accent;
+                fill: root.danger ? Theme.danger-soft : Theme.accent-soft;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text {
+                text: root.title;
+                color: root.enabled ? Theme.text : Theme.text-tertiary;
+                font-size: Theme.font-body;
+                font-weight: 500;
+                wrap: word-wrap;
+            }
+            if root.description != "": Text {
+                text: root.description;
+                color: Theme.text-secondary;
+                font-size: Theme.font-small;
+                wrap: word-wrap;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: end;
+                @children
+            }
+        }
+    }
+    if root.divider: Divider { }
+}
+
+// Large clickable block, used for the listening modes.
+export component ModeTile inherits Rectangle {
+    in property <image> icon;
+    in property <string> title;
+    in property <string> subtitle;
+    in property <bool> selected;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    min-height: 112px;
+    border-radius: Theme.radius-card;
+    background: root.selected ? Theme.accent-soft : (ta.has-hover && root.enabled ? Theme.hover : Theme.inset-bg);
+    border-width: root.selected ? 2px : 1px;
+    border-color: root.selected ? Theme.accent : Theme.card-border;
+    opacity: root.enabled ? 1 : 0.55;
+    accessible-role: button;
+    accessible-label: root.title;
+    accessible-checked: root.selected;
+    accessible-action-default => { root.clicked(); }
+    animate background, border-color { duration: Theme.anim; }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    VerticalLayout {
+        padding: 14px;
+        spacing: 4px;
+        alignment: start;
+        HorizontalLayout {
+            alignment: start;
+            Rectangle {
+                width: 36px;
+                height: 36px;
+                border-radius: 18px;
+                background: root.selected ? Theme.accent : Theme.card-bg;
+                animate background { duration: Theme.anim; }
+                Icon {
+                    source: root.icon;
+                    tint: root.selected ? Theme.on-accent : Theme.text-secondary;
+                }
+            }
+        }
+        Rectangle {
+            height: 6px;
+        }
+        Text {
+            text: root.title;
+            color: Theme.text;
+            font-size: Theme.font-body;
+            font-weight: 600;
+            wrap: word-wrap;
+        }
+        Text {
+            text: root.subtitle;
+            color: Theme.text-secondary;
+            font-size: Theme.font-small;
+            wrap: word-wrap;
+        }
+    }
+}
+
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    height: 32px;
+    min-width: label.preferred-width + 28px;
+    border-radius: 16px;
+    background: root.selected ? Theme.accent : (ta.pressed ? Theme.pressed : ta.has-hover && root.enabled ? Theme.hover : Theme.inset-bg);
+    border-width: 1px;
+    border-color: root.selected ? Theme.accent : Theme.card-border;
+    opacity: root.enabled ? 1 : 0.5;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-checked: root.selected;
+    accessible-action-default => { root.clicked(); }
+    animate background { duration: Theme.anim; }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    label := Text {
+        text: root.text;
+        color: root.selected ? Theme.on-accent : Theme.text;
+        font-size: Theme.font-body;
+        font-weight: root.selected ? 600 : 400;
+    }
+}
+
+// Segmented control with one active option.
+export component Segmented inherits Rectangle {
+    in property <[string]> options;
+    in property <int> current-index;
+    in property <bool> enabled: true;
+    callback selected(int);
+
+    height: 32px;
+    min-width: row.preferred-width;
+    border-radius: Theme.radius-control;
+    background: Theme.inset-bg;
+    border-width: 1px;
+    border-color: Theme.card-border;
+    opacity: root.enabled ? 1 : 0.5;
+
+    row := HorizontalLayout {
+        padding: 2px;
+        spacing: 2px;
+        for option[i] in root.options: Rectangle {
+            min-width: t.preferred-width + 24px;
+            horizontal-stretch: 1;
+            border-radius: Theme.radius-control - 2px;
+            background: i == root.current-index ? Theme.card-bg : (seg-ta.has-hover && root.enabled ? Theme.hover : transparent);
+            drop-shadow-blur: i == root.current-index ? 3px : 0px;
+            drop-shadow-color: #00000026;
+            drop-shadow-offset-y: 1px;
+            animate background { duration: Theme.anim; }
+            accessible-role: button;
+            accessible-label: option;
+            accessible-checked: i == root.current-index;
+            accessible-action-default => { root.selected(i); }
+            seg-ta := TouchArea {
+                enabled: root.enabled;
+                mouse-cursor: pointer;
+                clicked => {
+                    if (i != root.current-index) {
+                        root.selected(i);
+                    }
+                }
+            }
+            t := Text {
+                text: option;
+                color: i == root.current-index ? Theme.text : Theme.text-secondary;
+                font-size: Theme.font-body;
+                font-weight: i == root.current-index ? 600 : 400;
+            }
+        }
+    }
+}
+
+export enum BannerKind { info, warning, danger }
+
+export component Banner inherits Rectangle {
+    in property <BannerKind> kind: BannerKind.info;
+    in property <string> text;
+    property <color> tone: root.kind == BannerKind.danger ? Theme.danger : root.kind == BannerKind.warning ? Theme.warning : Theme.accent;
+    border-radius: Theme.radius-control + 2px;
+    background: root.kind == BannerKind.danger ? Theme.danger-soft : root.kind == BannerKind.warning ? Theme.warning-soft : Theme.info-soft;
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: start;
+            Icon {
+                source: root.kind == BannerKind.info ? @image-url("icons/info.svg") : @image-url("icons/warning.svg");
+                tint: root.tone;
+            }
+        }
+        Text {
+            text: root.text;
+            color: Theme.text;
+            font-size: Theme.font-small + 0.5px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+export component IconButton inherits Rectangle {
+    in property <image> icon;
+    in property <string> tooltip;
+    in property <bool> enabled: true;
+    callback clicked();
+    width: 32px;
+    height: 32px;
+    border-radius: Theme.radius-control;
+    background: ta.pressed ? Theme.pressed : ta.has-hover && root.enabled ? Theme.hover : transparent;
+    opacity: root.enabled ? 1 : 0.4;
+    accessible-role: button;
+    accessible-label: root.tooltip;
+    accessible-action-default => { root.clicked(); }
+    animate background { duration: Theme.anim; }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    Icon {
+        source: root.icon;
+        tint: Theme.text-secondary;
+    }
+}
+
+export component SidebarItem inherits Rectangle {
+    in property <image> icon;
+    in property <string> text;
+    in property <bool> selected;
+    callback clicked();
+    height: 34px;
+    border-radius: Theme.radius-control;
+    background: root.selected ? Theme.selected : ta.has-hover ? Theme.hover : transparent;
+    accessible-role: tab;
+    accessible-label: root.text;
+    accessible-checked: root.selected;
+    accessible-action-default => { root.clicked(); }
+    animate background { duration: Theme.anim; }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                source: root.icon;
+                tint: root.selected ? Theme.accent : Theme.text-secondary;
+                width: 17px;
+                height: 17px;
+            }
+        }
+        Text {
+            text: root.text;
+            color: Theme.text;
+            font-size: Theme.font-body;
+            font-weight: root.selected ? 600 : 400;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            overflow: elide;
+        }
+    }
+}
+
+// Battery drawn with rectangles; level < 0 means unknown.
+export component BatteryGauge inherits HorizontalLayout {
+    in property <int> level: -1;
+    in property <bool> charging;
+    property <color> tone: root.charging ? Theme.success : root.level >= 0 && root.level <= 20 ? Theme.danger : Theme.text;
+    spacing: 6px;
+    horizontal-stretch: 0;
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            spacing: 1px;
+            Rectangle {
+                width: 24px;
+                height: 12px;
+                border-radius: 3px;
+                border-width: 1px;
+                border-color: Theme.text-secondary;
+                Rectangle {
+                    x: 2px;
+                    width: max(0px, (parent.width - 4px) * clamp(root.level, 0, 100) / 100);
+                    height: parent.height - 4px;
+                    border-radius: 1.5px;
+                    background: root.tone;
+                    animate width { duration: 300ms; }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 2px;
+                    height: 5px;
+                    border-radius: 1px;
+                    background: Theme.text-secondary;
+                }
+            }
+        }
+    }
+    Text {
+        text: root.level >= 0 ? @tr("{}%", root.level) : "—";
+        color: Theme.text-secondary;
+        font-size: Theme.font-small;
+        vertical-alignment: center;
+    }
+    if root.charging: VerticalLayout {
+        alignment: center;
+        Icon {
+            source: @image-url("icons/bolt.svg");
+            tint: Theme.success;
+            width: 12px;
+            height: 12px;
+        }
+    }
+}
+
+// Graphic equalizer band: drag vertically; double-click resets to 0 dB.
+export component EqBand inherits VerticalLayout {
+    in property <string> label;
+    in property <float> model-value;
+    in property <bool> editable: true;
+    in property <float> minimum: -8;
+    in property <float> maximum: 8;
+    callback edited(float);
+
+    property <float> v: root.model-value;
+    changed model-value => { root.v = root.model-value; }
+
+    function set-from(y: length) {
+        let span = track.height - knob.height;
+        let ratio = clamp((y - knob.height / 2) / span, 0, 1);
+        let value = round(root.maximum - ratio * (root.maximum - root.minimum));
+        if (value != root.v) {
+            root.v = value;
+            root.edited(value);
+        }
+    }
+
+    spacing: 6px;
+    horizontal-stretch: 1;
+    min-width: 34px;
+
+    Text {
+        text: root.v > 0 ? "+" + round(root.v) : round(root.v);
+        horizontal-alignment: center;
+        font-size: Theme.font-small;
+        font-weight: 600;
+        color: root.v == 0 ? Theme.text-tertiary : Theme.accent;
+    }
+    track := Rectangle {
+        vertical-stretch: 1;
+        min-height: 160px;
+        property <length> zero-y: (self.height - knob.height) * (root.maximum / (root.maximum - root.minimum)) + knob.height / 2;
+        property <length> value-y: (self.height - knob.height) * ((root.maximum - root.v) / (root.maximum - root.minimum)) + knob.height / 2;
+        accessible-role: slider;
+        accessible-label: root.label;
+        accessible-value: round(root.v);
+        accessible-value-minimum: root.minimum;
+        accessible-value-maximum: root.maximum;
+        accessible-value-step: 1;
+        accessible-action-increment => {
+            if (root.editable && root.v < root.maximum) {
+                root.v += 1;
+                root.edited(root.v);
+            }
+        }
+        accessible-action-decrement => {
+            if (root.editable && root.v > root.minimum) {
+                root.v -= 1;
+                root.edited(root.v);
+            }
+        }
+
+        // trilho
+        Rectangle {
+            width: 6px;
+            border-radius: 3px;
+            background: Theme.inset-bg;
+            border-width: 1px;
+            border-color: Theme.card-border;
+        }
+        // preenchimento entre 0 dB e o valor
+        Rectangle {
+            width: 6px;
+            y: min(parent.zero-y, parent.value-y);
+            height: abs(parent.zero-y - parent.value-y);
+            border-radius: 3px;
+            background: root.editable ? Theme.accent : Theme.text-tertiary;
+        }
+        // marca de 0 dB
+        Rectangle {
+            y: parent.zero-y - 0.5px;
+            width: 16px;
+            height: 1px;
+            background: Theme.text-tertiary;
+        }
+        knob := Rectangle {
+            y: parent.value-y - self.height / 2;
+            width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            background: #ffffff;
+            border-width: 2px;
+            border-color: root.editable ? Theme.accent : Theme.text-tertiary;
+            drop-shadow-blur: 4px;
+            drop-shadow-color: #00000040;
+            drop-shadow-offset-y: 1px;
+            animate y { duration: ta.pressed ? 0ms : 120ms; }
+        }
+        ta := TouchArea {
+            enabled: root.editable;
+            mouse-cursor: root.editable ? MouseCursor.ns-resize : MouseCursor.default;
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                    root.set-from(self.mouse-y);
+                }
+            }
+            moved => {
+                if (self.pressed) {
+                    root.set-from(self.mouse-y);
+                }
+            }
+            double-clicked => {
+                if (root.v != 0) {
+                    root.v = 0;
+                    root.edited(0);
+                }
+            }
+            scroll-event(e) => {
+                if (e.delta-y > 0 && root.v < root.maximum) {
+                    root.v += 1;
+                    root.edited(root.v);
+                    return accept;
+                }
+                if (e.delta-y < 0 && root.v > root.minimum) {
+                    root.v -= 1;
+                    root.edited(root.v);
+                    return accept;
+                }
+                reject
+            }
+        }
+    }
+    Text {
+        text: root.label;
+        horizontal-alignment: center;
+        font-size: Theme.font-small;
+        color: Theme.text-secondary;
+    }
+}
+
+// Modal confirmation dialog.
+export component Confirm inherits Rectangle {
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> body;
+    in property <string> ok-text: @tr("Confirm");
+    in property <bool> destructive: true;
+    callback accepted();
+    callback cancelled();
+
+    visible: self.opacity > 0;
+    opacity: root.open ? 1 : 0;
+    animate opacity { duration: Theme.anim; }
+    background: #00000080;
+
+    TouchArea { }
+
+    dialog := Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2 + (root.open ? 0px : 12px);
+        animate y { duration: Theme.anim; }
+        width: min(parent.width - 48px, 440px);
+        height: box.preferred-height;
+        background: Theme.card-bg;
+        border-color: Theme.card-border;
+        border-width: 1px;
+        border-radius: 14px;
+        drop-shadow-blur: 24px;
+        drop-shadow-color: #00000050;
+        drop-shadow-offset-y: 8px;
+
+        box := VerticalLayout {
+            padding: 20px;
+            spacing: 14px;
+            HorizontalLayout {
+                spacing: 12px;
+                VerticalLayout {
+                    alignment: start;
+                    IconBadge {
+                        width: 36px;
+                        height: 36px;
+                        icon: @image-url("icons/warning.svg");
+                        tint: root.destructive ? Theme.danger : Theme.warning;
+                        fill: root.destructive ? Theme.danger-soft : Theme.warning-soft;
+                    }
+                }
+                VerticalLayout {
+                    spacing: 6px;
+                    horizontal-stretch: 1;
+                    Text {
+                        text: root.title;
+                        font-size: Theme.font-heading + 1px;
+                        font-weight: 700;
+                        wrap: word-wrap;
+                        color: Theme.text;
+                    }
+                    Text {
+                        text: root.body;
+                        wrap: word-wrap;
+                        color: Theme.text-secondary;
+                        font-size: Theme.font-body;
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                Button {
+                    text: @tr("Cancel");
+                    clicked => {
+                        root.open = false;
+                        root.cancelled();
+                    }
+                }
+                Button {
+                    text: root.ok-text;
+                    primary: true;
+                    clicked => {
+                        root.open = false;
+                        root.accepted();
+                    }
+                }
+            }
+        }
+    }
+}

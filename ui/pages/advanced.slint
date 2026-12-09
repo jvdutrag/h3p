@@ -1,0 +1,72 @@
+import { Switch } from "std-widgets.slint";
+import { AppState, Actions } from "../globals.slint";
+import { Card, SettingRow, Banner, BannerKind } from "../components.slint";
+import { Page } from "page.slint";
+
+export component AdvancedPage inherits Page {
+    callback ask(int, int, string, string);
+    callback ask-sleep();
+
+    Banner {
+        kind: BannerKind.warning;
+        text: @tr("These options restart the headset or lock its buttons. You will be asked to confirm before anything changes.");
+    }
+
+    Card {
+        title: @tr("Connection");
+        SettingRow {
+            icon: @image-url("../icons/music.svg");
+            title: @tr("LDAC high-resolution audio");
+            description: @tr("Higher audio quality on compatible devices. Turns off dual connection. Restarts the headset.");
+            enabled: AppState.can-edit;
+            Switch {
+                checked <=> AppState.ldac;
+                enabled: !AppState.busy && AppState.can-edit;
+                toggled => {
+                    root.ask(0, self.checked ? 1 : 0, @tr("Restart the headset?"), !self.checked
+                        ? @tr("Turning LDAC off restarts the headset (about 10–20 s). The app reconnects on its own.")
+                        : @tr("Turning LDAC on restarts the headset (about 10–20 s) and turns off dual connection. The app reconnects on its own."));
+                }
+            }
+        }
+        SettingRow {
+            icon: @image-url("../icons/link.svg");
+            title: @tr("Dual connection");
+            description: @tr("Stay connected to two devices at once. Turns off LDAC. Restarts the headset.");
+            enabled: AppState.can-edit;
+            divider: false;
+            Switch {
+                checked <=> AppState.dual;
+                enabled: !AppState.busy && AppState.can-edit;
+                toggled => {
+                    root.ask(1, self.checked ? 1 : 0, @tr("Restart the headset?"), !self.checked
+                        ? @tr("Turning dual connection off restarts the headset (about 10–20 s). The app reconnects on its own.")
+                        : @tr("Turning dual connection on restarts the headset (about 10–20 s) and turns off LDAC. The app reconnects on its own."));
+                }
+            }
+        }
+    }
+
+    Card {
+        title: @tr("Buttons");
+        SettingRow {
+            icon: @image-url("../icons/moon.svg");
+            danger: true;
+            title: @tr("Sleep mode");
+            description: @tr("Locks every button on the headset, including power. Turn it off here or plug in and unplug the charging cable to exit.");
+            enabled: AppState.can-edit;
+            divider: false;
+            Switch {
+                checked <=> AppState.sleep-mode;
+                enabled: !AppState.busy && AppState.can-edit;
+                toggled => {
+                    if (self.checked) {
+                        root.ask-sleep();
+                    } else {
+                        Actions.set-sleep-mode(false);
+                    }
+                }
+            }
+        }
+    }
+}

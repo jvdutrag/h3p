@@ -1,0 +1,284 @@
+import { Spinner, Palette } from "std-widgets.slint";
+import { AppState, Actions, ConnState, KeySlot, Prefs } from "globals.slint";
+import { Theme } from "theme.slint";
+import { Labels } from "labels.slint";
+import { SidebarItem, IconButton, BatteryGauge, Banner, BannerKind, Confirm, Icon } from "components.slint";
+import { SoundPage } from "pages/sound.slint";
+import { EqualizerPage } from "pages/equalizer.slint";
+import { ControlsPage } from "pages/controls.slint";
+import { DevicePage } from "pages/device.slint";
+import { AdvancedPage } from "pages/advanced.slint";
+import { SettingsPage } from "pages/settings.slint";
+
+export { AppState, Actions, ConnState, KeySlot, Prefs }
+
+struct NavItem {
+    title: string,
+    subtitle: string,
+    icon: image,
+}
+
+component DeviceSummary inherits Rectangle {
+    border-radius: Theme.radius-card;
+    background: Theme.card-bg;
+    border-width: 1px;
+    border-color: Theme.card-border;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 10px;
+        HorizontalLayout {
+            spacing: 10px;
+            Rectangle {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background: @linear-gradient(135deg, Theme.accent 0%, Theme.accent.darker(0.35) 100%);
+                Icon {
+                    source: @image-url("icons/headphones.svg");
+                    tint: Theme.on-accent;
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 2px;
+                horizontal-stretch: 1;
+                Text {
+                    text: AppState.device-name != "—" && AppState.device-name != "" ? AppState.device-name : "QCY H3 Pro";
+                    color: Theme.text;
+                    font-size: Theme.font-body;
+                    font-weight: 600;
+                    overflow: elide;
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 7px;
+                            height: 7px;
+                            border-radius: 3.5px;
+                            background: Labels.status-color(AppState.conn);
+                            animate background { duration: Theme.anim; }
+                        }
+                    }
+                    Text {
+                        text: Labels.status(AppState.conn);
+                        color: Theme.text-secondary;
+                        font-size: Theme.font-small;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                }
+            }
+        }
+        Rectangle {
+            height: 1px;
+            background: Theme.divider;
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            BatteryGauge {
+                level: AppState.battery-level;
+                charging: AppState.battery-charging;
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+            if AppState.busy || Labels.is-working(AppState.conn): VerticalLayout {
+                alignment: center;
+                Spinner {
+                    indeterminate: true;
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+            IconButton {
+                width: 28px;
+                height: 28px;
+                icon: @image-url("icons/refresh.svg");
+                tooltip: @tr("Reload from headset");
+                enabled: !AppState.busy && AppState.can-edit;
+                clicked => { Actions.refresh(); }
+            }
+        }
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "H3P";
+    min-width: 820px;
+    min-height: 580px;
+    preferred-width: 920px;
+    preferred-height: 680px;
+    background: Theme.window-bg;
+    default-font-size: Theme.font-body;
+
+    in-out property <int> page: 0;
+
+    property <bool> want-dark: Prefs.theme-index == 2 || (Prefs.theme-index == 0 && Prefs.system-dark);
+    changed want-dark => { root.apply-theme(); }
+    init => { root.apply-theme(); }
+    function apply-theme() {
+        Palette.color-scheme = root.want-dark ? ColorScheme.dark : ColorScheme.light;
+    }
+    property <[NavItem]> nav: [
+        { title: @tr("Sound"), subtitle: @tr("Noise control and game mode"), icon: @image-url("icons/sound.svg") },
+        { title: @tr("Equalizer"), subtitle: @tr("Presets and custom curve"), icon: @image-url("icons/equalizer.svg") },
+        { title: @tr("Controls"), subtitle: @tr("What each button does"), icon: @image-url("icons/headphones.svg") },
+        { title: @tr("Settings"), subtitle: @tr("Balance, prompts, power and name"), icon: @image-url("icons/device.svg") },
+        { title: @tr("Advanced"), subtitle: @tr("Options that restart or lock the headset"), icon: @image-url("icons/advanced.svg") },
+    ];
+    property <bool> on-settings: root.page == 5;
+
+    property <int> pending-kind;
+    property <int> pending-arg;
+    property <int> sleep-step;
+    property <string> confirm-title;
+    property <string> confirm-body;
+    property <string> confirm-ok;
+
+    function ask(kind: int, arg: int, title: string, body: string) {
+        root.pending-kind = kind;
+        root.pending-arg = arg;
+        root.confirm-title = title;
+        root.confirm-body = body;
+        root.confirm-ok = kind == 2 ? @tr("Enable sleep mode") : @tr("Restart headset");
+        confirm.open = true;
+    }
+
+    HorizontalLayout {
+        // Barra lateral
+        Rectangle {
+            width: 236px;
+            background: Theme.sidebar-bg;
+            VerticalLayout {
+                padding: 12px;
+                padding-top: 16px;
+                spacing: 2px;
+                DeviceSummary { }
+                Rectangle {
+                    height: 14px;
+                }
+                for item[i] in root.nav: SidebarItem {
+                    icon: item.icon;
+                    text: item.title;
+                    selected: root.page == i;
+                    clicked => { root.page = i; }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                }
+                SidebarItem {
+                    icon: @image-url("icons/settings.svg");
+                    text: @tr("App settings");
+                    selected: root.on-settings;
+                    clicked => { root.page = 5; }
+                }
+            }
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                background: Theme.card-border;
+            }
+        }
+
+        // Content
+        VerticalLayout {
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                padding-left: 24px;
+                padding-right: 18px;
+                padding-top: 20px;
+                padding-bottom: 14px;
+                spacing: 10px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 2px;
+                    Text {
+                        text: root.on-settings ? @tr("App settings") : root.nav[root.page].title;
+                        color: Theme.text;
+                        font-size: Theme.font-title;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.on-settings ? @tr("Preferences for this app") : root.nav[root.page].subtitle;
+                        color: Theme.text-secondary;
+                        font-size: Theme.font-body;
+                        overflow: elide;
+                    }
+                }
+            }
+
+            if !root.on-settings && !AppState.can-edit: HorizontalLayout {
+                padding-left: 24px;
+                padding-right: 24px;
+                padding-bottom: 14px;
+                Rectangle {
+                    horizontal-stretch: 0;
+                }
+                Banner {
+                    max-width: 760px;
+                    horizontal-stretch: 1;
+                    kind: AppState.conn == ConnState.error ? BannerKind.danger : BannerKind.info;
+                    text: Labels.hint(AppState.conn, AppState.status-text);
+                }
+                Rectangle {
+                    horizontal-stretch: 0;
+                }
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+                if root.page == 0: SoundPage { }
+                if root.page == 1: EqualizerPage {
+                    ask(k, a, t, b) => { root.ask(k, a, t, b); }
+                }
+                if root.page == 2: ControlsPage { }
+                if root.page == 3: DevicePage { }
+                if root.page == 4: AdvancedPage {
+                    ask(k, a, t, b) => { root.ask(k, a, t, b); }
+                    ask-sleep => {
+                        root.sleep-step = 0;
+                        root.ask(2, 1, @tr("Enable sleep mode?"), @tr("Sleep mode locks every button on the headset, including power. To exit, turn this switch off while connected, or plug in and unplug the charging cable."));
+                    }
+                }
+                if root.page == 5: SettingsPage { }
+            }
+        }
+    }
+
+    confirm := Confirm {
+        width: parent.width;
+        height: parent.height;
+        title: root.confirm-title;
+        body: root.confirm-body;
+        ok-text: root.confirm-ok;
+        accepted => {
+            if (root.pending-kind == 0) {
+                AppState.ldac = root.pending-arg == 1;
+                Actions.set-ldac(root.pending-arg == 1);
+            } else if (root.pending-kind == 1) {
+                AppState.dual = root.pending-arg == 1;
+                Actions.set-dual(root.pending-arg == 1);
+            } else if (root.pending-kind == 2) {
+                if (root.sleep-step == 0) {
+                    root.sleep-step = 1;
+                    root.ask(2, 1, @tr("Final confirmation: sleep mode"), @tr("Are you sure? While sleep mode is on, no button on the headset works until you exit it from this app or with the charging cable."));
+                } else {
+                    root.sleep-step = 0;
+                    AppState.sleep-mode = true;
+                    Actions.set-sleep-mode(true);
+                }
+            } else if (root.pending-kind == 3) {
+                AppState.eq-preset-index = root.pending-arg;
+                Actions.set-eq-preset(root.pending-arg);
+            }
+        }
+        cancelled => {
+            root.sleep-step = 0;
+            Actions.republish();
+        }
+    }
+}

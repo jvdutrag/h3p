@@ -1,0 +1,42 @@
+import { Palette } from "std-widgets.slint";
+
+// Tokens visuais do app. Todas as cores acompanham o modo claro/escuro do sistema.
+export global Theme {
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+
+    out property <color> window-bg: dark ? #18181b : #f4f4f7;
+    out property <color> sidebar-bg: dark ? #202024 : #eaeaef;
+    out property <color> card-bg: dark ? #26262b : #ffffff;
+    out property <color> card-border: dark ? #ffffff12 : #0000000f;
+    out property <color> inset-bg: dark ? #1d1d21 : #f1f1f5;
+    out property <color> divider: dark ? #ffffff10 : #0000000c;
+
+    out property <color> text: dark ? #f4f4f5 : #1c1c1e;
+    out property <color> text-secondary: dark ? #a1a1aa : #6b6b72;
+    out property <color> text-tertiary: dark ? #71717a : #9a9aa2;
+
+    out property <color> accent: dark ? #7c8cff : #4353e6;
+    out property <color> accent-soft: dark ? #7c8cff2e : #4353e61a;
+    out property <color> on-accent: #ffffff;
+
+    out property <color> hover: dark ? #ffffff0d : #00000008;
+    out property <color> pressed: dark ? #ffffff17 : #00000012;
+    out property <color> selected: dark ? #ffffff14 : #0000000d;
+
+    out property <color> success: dark ? #3ecf6e : #1f9d4c;
+    out property <color> warning: dark ? #f5b83d : #b7791f;
+    out property <color> warning-soft: dark ? #f5b83d1f : #f5b83d26;
+    out property <color> danger: dark ? #ff6b6b : #d93636;
+    out property <color> danger-soft: dark ? #ff6b6b1f : #d936361a;
+    out property <color> info-soft: dark ? #7c8cff1f : #4353e614;
+
+    out property <length> radius-card: 12px;
+    out property <length> radius-control: 8px;
+
+    out property <length> font-title: 22px;
+    out property <length> font-heading: 15px;
+    out property <length> font-body: 13px;
+    out property <length> font-small: 11.5px;
+
+    out property <duration> anim: 160ms;
+}

@@ -1,0 +1,678 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: h3p VERSION\n"
+"POT-Creation-Date: 2026-12-09 19:36+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ui/app.slint:101
+msgid "Reload from headset"
+msgstr ""
+
+#: ui/app.slint:127
+msgid "Sound"
+msgstr ""
+
+#: ui/app.slint:127
+msgid "Noise control and game mode"
+msgstr ""
+
+#: ui/app.slint:128
+msgid "Equalizer"
+msgstr ""
+
+#: ui/app.slint:128
+msgid "Presets and custom curve"
+msgstr ""
+
+#: ui/app.slint:129
+msgid "Controls"
+msgstr ""
+
+#: ui/app.slint:129
+msgid "What each button does"
+msgstr ""
+
+#: ui/app.slint:130
+msgid "Settings"
+msgstr ""
+
+#: ui/app.slint:130
+msgid "Balance, prompts, power and name"
+msgstr ""
+
+#: ui/app.slint:131
+msgid "Advanced"
+msgstr ""
+
+#: ui/app.slint:131
+msgid "Options that restart or lock the headset"
+msgstr ""
+
+#: ui/app.slint:147
+msgid "Enable sleep mode"
+msgstr ""
+
+#: ui/app.slint:147
+msgid "Restart headset"
+msgstr ""
+
+#: ui/app.slint:175 ui/app.slint:200
+msgid "App settings"
+msgstr ""
+
+#: ui/app.slint:206
+msgid "Preferences for this app"
+msgstr ""
+
+#: ui/app.slint:244
+msgid "Enable sleep mode?"
+msgstr ""
+
+#: ui/app.slint:244
+msgid ""
+"Sleep mode locks every button on the headset, including power. To exit, turn "
+"this switch off while connected, or plug in and unplug the charging cable."
+msgstr ""
+
+#: ui/app.slint:268
+msgid "Final confirmation: sleep mode"
+msgstr ""
+
+#: ui/app.slint:268
+msgid ""
+"Are you sure? While sleep mode is on, no button on the headset works until "
+"you exit it from this app or with the charging cable."
+msgstr ""
+
+#: ui/components.slint:404
+msgid "{}%"
+msgstr ""
+
+#: ui/components.slint:560
+msgid "Confirm"
+msgstr ""
+
+#: ui/components.slint:623
+msgid "Cancel"
+msgstr ""
+
+#: ui/labels.slint:8
+msgid "Searching for the headset…"
+msgstr ""
+
+#: ui/labels.slint:11
+msgid "Connecting…"
+msgstr ""
+
+#: ui/labels.slint:14
+msgid "Initializing…"
+msgstr ""
+
+#: ui/labels.slint:17
+msgid "Syncing…"
+msgstr ""
+
+#: ui/labels.slint:20
+msgid "Connected"
+msgstr ""
+
+#: ui/labels.slint:23
+msgid "Connected · idle"
+msgstr ""
+
+#: ui/labels.slint:26
+msgid "Reconnecting…"
+msgstr ""
+
+#: ui/labels.slint:29
+msgid "Paused in background"
+msgstr ""
+
+#: ui/labels.slint:32
+msgid "Connection error"
+msgstr ""
+
+#: ui/labels.slint:34
+msgid "Disconnected"
+msgstr ""
+
+#: ui/labels.slint:39
+msgid ""
+"The connection pauses while this window is in the background, so other "
+"devices such as your phone can connect. Click this window to reconnect."
+msgstr ""
+
+#: ui/labels.slint:42
+msgid ""
+"Could not reach the headset ({}). Make sure it is on, nearby and not "
+"connected to another app, then click this window again."
+msgstr ""
+
+#: ui/labels.slint:44
+msgid ""
+"Connecting to the headset. Make sure it is on and nearby; settings appear as "
+"soon as they are read."
+msgstr ""
+
+#: ui/labels.slint:66
+msgid "None"
+msgstr ""
+
+#: ui/labels.slint:67
+msgid "Play / Pause"
+msgstr ""
+
+#: ui/labels.slint:68
+msgid "Previous track"
+msgstr ""
+
+#: ui/labels.slint:69
+msgid "Next track"
+msgstr ""
+
+#: ui/labels.slint:70
+msgid "Voice assistant"
+msgstr ""
+
+#: ui/labels.slint:71
+msgid "Volume up"
+msgstr ""
+
+#: ui/labels.slint:72
+msgid "Volume down"
+msgstr ""
+
+#: ui/labels.slint:73 ui/pages/sound.slint:117
+msgid "Game mode"
+msgstr ""
+
+#: ui/labels.slint:74
+msgid "Noise control"
+msgstr ""
+
+#: ui/labels.slint:79
+msgid "Single tap"
+msgstr ""
+
+#: ui/labels.slint:82
+msgid "Double tap"
+msgstr ""
+
+#: ui/labels.slint:85
+msgid "Triple tap"
+msgstr ""
+
+#: ui/labels.slint:88
+msgid "Quadruple tap"
+msgstr ""
+
+#: ui/labels.slint:91
+msgid "Press and hold"
+msgstr ""
+
+#: ui/labels.slint:93
+msgid "Action {}"
+msgstr ""
+
+#: ui/labels.slint:98
+msgid "Default"
+msgstr ""
+
+#: ui/labels.slint:99
+msgid "Pop"
+msgstr ""
+
+#: ui/labels.slint:100
+msgid "Bass boost"
+msgstr ""
+
+#: ui/labels.slint:101
+msgid "Rock"
+msgstr ""
+
+#: ui/labels.slint:102
+msgid "Soft"
+msgstr ""
+
+#: ui/labels.slint:103
+msgid "Classical"
+msgstr ""
+
+#: ui/labels.slint:104
+msgid "Spatial sound"
+msgstr ""
+
+#: ui/labels.slint:105
+msgid "Custom"
+msgstr ""
+
+#: ui/pages/advanced.slint:12
+msgid ""
+"These options restart the headset or lock its buttons. You will be asked to "
+"confirm before anything changes."
+msgstr ""
+
+#: ui/pages/advanced.slint:16
+msgid "Connection"
+msgstr ""
+
+#: ui/pages/advanced.slint:19
+msgid "LDAC high-resolution audio"
+msgstr ""
+
+#: ui/pages/advanced.slint:20
+msgid ""
+"Higher audio quality on compatible devices. Turns off dual connection. "
+"Restarts the headset."
+msgstr ""
+
+#: ui/pages/advanced.slint:26 ui/pages/advanced.slint:42
+#: ui/pages/advanced.slint:26 ui/pages/advanced.slint:42
+msgid "Restart the headset?"
+msgstr ""
+
+#: ui/pages/advanced.slint:27
+msgid ""
+"Turning LDAC off restarts the headset (about 10–20 s). The app reconnects "
+"on its own."
+msgstr ""
+
+#: ui/pages/advanced.slint:28
+msgid ""
+"Turning LDAC on restarts the headset (about 10–20 s) and turns off dual "
+"connection. The app reconnects on its own."
+msgstr ""
+
+#: ui/pages/advanced.slint:34
+msgid "Dual connection"
+msgstr ""
+
+#: ui/pages/advanced.slint:35
+msgid ""
+"Stay connected to two devices at once. Turns off LDAC. Restarts the headset."
+msgstr ""
+
+#: ui/pages/advanced.slint:43
+msgid ""
+"Turning dual connection off restarts the headset (about 10–20 s). The app "
+"reconnects on its own."
+msgstr ""
+
+#: ui/pages/advanced.slint:44
+msgid ""
+"Turning dual connection on restarts the headset (about 10–20 s) and turns "
+"off LDAC. The app reconnects on its own."
+msgstr ""
+
+#: ui/pages/advanced.slint:51
+msgid "Buttons"
+msgstr ""
+
+#: ui/pages/advanced.slint:55
+msgid "Sleep mode"
+msgstr ""
+
+#: ui/pages/advanced.slint:56
+msgid ""
+"Locks every button on the headset, including power. Turn it off here or plug "
+"in and unplug the charging cable to exit."
+msgstr ""
+
+#: ui/pages/controls.slint:32
+msgid "Button controls"
+msgstr ""
+
+#: ui/pages/controls.slint:34
+msgid "The button layout appears once the headset is connected."
+msgstr ""
+
+#: ui/pages/controls.slint:44
+msgid "Multifunction button"
+msgstr ""
+
+#: ui/pages/controls.slint:45
+msgid "The main button on the headset."
+msgstr ""
+
+#: ui/pages/controls.slint:49
+msgid "Volume + button"
+msgstr ""
+
+#: ui/pages/controls.slint:53
+msgid "Volume − button"
+msgstr ""
+
+#: ui/pages/device.slint:44
+msgid "Audio"
+msgstr ""
+
+#: ui/pages/device.slint:47
+msgid "Left / right balance"
+msgstr ""
+
+#: ui/pages/device.slint:48
+msgid "Centered"
+msgstr ""
+
+#: ui/pages/device.slint:48
+msgid "{}% · 50% is centered"
+msgstr ""
+
+#: ui/pages/device.slint:52
+msgid "Center"
+msgstr ""
+
+#: ui/pages/device.slint:65
+msgid "L"
+msgstr ""
+
+#: ui/pages/device.slint:84
+msgid "R"
+msgstr ""
+
+#: ui/pages/device.slint:94
+msgid "Voice prompts"
+msgstr ""
+
+#: ui/pages/device.slint:97
+msgid "Prompt volume"
+msgstr ""
+
+#: ui/pages/device.slint:100 ui/pages/sound.slint:103
+msgid "Low"
+msgstr ""
+
+#: ui/pages/device.slint:100 ui/pages/sound.slint:103
+msgid "Medium"
+msgstr ""
+
+#: ui/pages/device.slint:100 ui/pages/sound.slint:103
+msgid "High"
+msgstr ""
+
+#: ui/pages/device.slint:111
+msgid "Prompt language"
+msgstr ""
+
+#: ui/pages/device.slint:112
+msgid "Language of the headset's spoken announcements."
+msgstr ""
+
+#: ui/pages/device.slint:116
+msgid "English"
+msgstr ""
+
+#: ui/pages/device.slint:116
+msgid "Chinese"
+msgstr ""
+
+#: ui/pages/device.slint:128
+msgid "Power"
+msgstr ""
+
+#: ui/pages/device.slint:131
+msgid "Auto power off"
+msgstr ""
+
+#: ui/pages/device.slint:132
+msgid "Turns the headset off when no device is connected."
+msgstr ""
+
+#: ui/pages/device.slint:137
+msgid "After 5 min"
+msgstr ""
+
+#: ui/pages/device.slint:137
+msgid "After 10 min"
+msgstr ""
+
+#: ui/pages/device.slint:137
+msgid "After 30 min"
+msgstr ""
+
+#: ui/pages/device.slint:137
+msgid "After 60 min"
+msgstr ""
+
+#: ui/pages/device.slint:137
+msgid "Never"
+msgstr ""
+
+#: ui/pages/device.slint:144
+msgid "Sleep timer"
+msgstr ""
+
+#: ui/pages/device.slint:145
+msgid "Turns the headset off once the chosen time has passed."
+msgstr ""
+
+#: ui/pages/device.slint:151 ui/pages/sound.slint:53
+msgid "Off"
+msgstr ""
+
+#: ui/pages/device.slint:151
+msgid "15 min"
+msgstr ""
+
+#: ui/pages/device.slint:151
+msgid "30 min"
+msgstr ""
+
+#: ui/pages/device.slint:151
+msgid "60 min"
+msgstr ""
+
+#: ui/pages/device.slint:151
+msgid "90 min"
+msgstr ""
+
+#: ui/pages/device.slint:159 ui/pages/device.slint:167
+msgid "Headset name"
+msgstr ""
+
+#: ui/pages/device.slint:160
+msgid "Name shown when the headset is advertised over Bluetooth."
+msgstr ""
+
+#: ui/pages/device.slint:179
+msgid "Save"
+msgstr ""
+
+#: ui/pages/device.slint:191
+msgid "About this headset"
+msgstr ""
+
+#: ui/pages/device.slint:193
+msgid "Name"
+msgstr ""
+
+#: ui/pages/device.slint:197
+msgid "Battery"
+msgstr ""
+
+#: ui/pages/device.slint:204
+msgid "Firmware"
+msgstr ""
+
+#: ui/pages/device.slint:208
+msgid "Bluetooth address"
+msgstr ""
+
+#: ui/pages/equalizer.slint:15
+msgid ""
+"Turning Spatial sound on or off restarts the headset (about 10–20 s). The "
+"app reconnects on its own."
+msgstr ""
+
+#: ui/pages/equalizer.slint:23
+msgid "Presets"
+msgstr ""
+
+#: ui/pages/equalizer.slint:24
+msgid "Start from a sound profile, or drag the bands below for a custom curve."
+msgstr ""
+
+#: ui/pages/equalizer.slint:45
+msgid ""
+"Spatial sound is on. To edit the bands, choose another preset first (this "
+"restarts the headset)."
+msgstr ""
+
+#: ui/pages/equalizer.slint:49
+msgid "Custom equalizer"
+msgstr ""
+
+#: ui/pages/equalizer.slint:50
+msgid ""
+"Drag a band, scroll over it or double-click to reset it to 0 dB. Changes "
+"apply as Custom."
+msgstr ""
+
+#: ui/pages/equalizer.slint:77
+msgid "Range −8 to +8 dB per band"
+msgstr ""
+
+#: ui/pages/equalizer.slint:83
+msgid "Master gain: {}"
+msgstr ""
+
+#: ui/pages/settings.slint:11
+msgid "General"
+msgstr ""
+
+#: ui/pages/settings.slint:14
+msgid "Language"
+msgstr ""
+
+#: ui/pages/settings.slint:15
+msgid "Language of this app. “System” follows your computer's settings."
+msgstr ""
+
+#. Language names stay in their own language, untranslated.
+#: ui/pages/settings.slint:19 ui/pages/settings.slint:29
+msgid "System"
+msgstr ""
+
+#: ui/pages/settings.slint:26
+msgid "Appearance"
+msgstr ""
+
+#: ui/pages/settings.slint:27
+msgid "“System” follows the light or dark mode of your computer."
+msgstr ""
+
+#: ui/pages/settings.slint:29
+msgid "Light"
+msgstr ""
+
+#: ui/pages/settings.slint:29
+msgid "Dark"
+msgstr ""
+
+#: ui/pages/settings.slint:39
+msgid "Show in menu bar"
+msgstr ""
+
+#: ui/pages/settings.slint:39
+msgid "Show in system tray"
+msgstr ""
+
+#: ui/pages/settings.slint:40
+msgid "Quick access to the listening mode without opening this window."
+msgstr ""
+
+#: ui/pages/settings.slint:50
+msgid "About"
+msgstr ""
+
+#: ui/pages/settings.slint:76
+msgid "Version {} · For the QCY H3 Pro. Unofficial, not affiliated with QCY"
+msgstr ""
+
+#: ui/pages/sound.slint:20
+msgid "Listening mode"
+msgstr ""
+
+#: ui/pages/sound.slint:21
+msgid "Choose how much of the outside world you hear."
+msgstr ""
+
+#: ui/pages/sound.slint:29 ui/pages/sound.slint:63
+msgid "Noise cancellation"
+msgstr ""
+
+#: ui/pages/sound.slint:30
+msgid "Block out background noise"
+msgstr ""
+
+#: ui/pages/sound.slint:43
+msgid "Transparency"
+msgstr ""
+
+#: ui/pages/sound.slint:44
+msgid "Hear voices and your surroundings"
+msgstr ""
+
+#: ui/pages/sound.slint:54
+msgid "No processing, longest battery life"
+msgstr ""
+
+#: ui/pages/sound.slint:64
+msgid "Tune cancellation to where you are."
+msgstr ""
+
+#: ui/pages/sound.slint:69
+msgid "Adaptive"
+msgstr ""
+
+#: ui/pages/sound.slint:70
+msgid "Noisy places"
+msgstr ""
+
+#: ui/pages/sound.slint:71
+msgid "Commute"
+msgstr ""
+
+#: ui/pages/sound.slint:72
+msgid "Indoors"
+msgstr ""
+
+#: ui/pages/sound.slint:73
+msgid "Wind reduction"
+msgstr ""
+
+#: ui/pages/sound.slint:86
+msgid "Adjusts the strength automatically to the noise around you."
+msgstr ""
+
+#: ui/pages/sound.slint:87
+msgid "Maximum reduction for loud places such as planes or busy streets."
+msgstr ""
+
+#: ui/pages/sound.slint:88
+msgid "Optimized for the rumble of buses, trains and cars."
+msgstr ""
+
+#: ui/pages/sound.slint:89
+msgid "Gentle reduction for offices, libraries and home."
+msgstr ""
+
+#: ui/pages/sound.slint:90
+msgid "Reduces wind noise when you are outdoors."
+msgstr ""
+
+#: ui/pages/sound.slint:99
+msgid "Intensity"
+msgstr ""
+
+#: ui/pages/sound.slint:118
+msgid "Lowers audio latency for games and video calls."
+msgstr ""

@@ -1,0 +1,56 @@
+import { ComboBox } from "std-widgets.slint";
+import { AppState, Actions, KeySlot } from "../globals.slint";
+import { Theme } from "../theme.slint";
+import { Card, SettingRow } from "../components.slint";
+import { Labels } from "../labels.slint";
+import { Page } from "page.slint";
+
+component KeyGroup inherits Card {
+    in property <int> key;
+    in property <int> last-action: 5;
+    for k in AppState.keys: VerticalLayout {
+        if k.key == root.key: SettingRow {
+            title: Labels.gesture(k.action);
+            enabled: AppState.can-edit;
+            divider: k.action != root.last-action;
+            ComboBox {
+                min-width: 190px;
+                enabled: AppState.can-edit;
+                model: Labels.key-functions;
+                current-index: k.function-index;
+                selected(s) => {
+                    k.function-index = self.current-index;
+                    Actions.set-key(k.key, k.action, self.current-index);
+                }
+            }
+        }
+    }
+}
+
+export component ControlsPage inherits Page {
+    if AppState.keys.length == 0: Card {
+        title: @tr("Button controls");
+        Text {
+            text: @tr("The button layout appears once the headset is connected.");
+            color: Theme.text-secondary;
+            font-size: Theme.font-body;
+            wrap: word-wrap;
+        }
+        Rectangle {
+            height: 10px;
+        }
+    }
+    if AppState.keys.length > 0: KeyGroup {
+        title: @tr("Multifunction button");
+        subtitle: @tr("The main button on the headset.");
+        key: 7;
+    }
+    if AppState.keys.length > 0: KeyGroup {
+        title: @tr("Volume + button");
+        key: 5;
+    }
+    if AppState.keys.length > 0: KeyGroup {
+        title: @tr("Volume − button");
+        key: 3;
+    }
+}

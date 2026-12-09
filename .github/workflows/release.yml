@@ -1,0 +1,212 @@
+# Publishing a GitHub Release runs this workflow and attaches the built files to that release.
+# The tag must be "v" plus the version in Cargo.toml, for example v0.1.0.
+# A draft does not start the build. Publishing the draft does.
+# workflow_dispatch builds the same files and uploads them as Actions artifacts, for a trial run.
+
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+
+jobs:
+  tag:
+    name: Check tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require v<Cargo.toml version>
+        if: github.event_name == 'release'
+        run: |
+          set -euo pipefail
+          version=$(python3 packaging/release_meta.py version)
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "The release tag must be v${version} (the version in Cargo.toml). Got ${GITHUB_REF_NAME}." >&2
+            exit 1
+          fi
+
+  macos:
+    name: macOS universal
+    needs: tag
+    runs-on: macos-latest
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: |
+          set -euo pipefail
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+      - name: Build a universal binary
+        run: |
+          set -euo pipefail
+          cargo build --release --locked --target aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin
+          mkdir -p dist
+          lipo -create \
+            target/aarch64-apple-darwin/release/h3p \
+            target/x86_64-apple-darwin/release/h3p \
+            -output dist/h3p
+          lipo -info dist/h3p
+      - name: Pack the app
+        run: packaging/macos-app.sh dist/h3p
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 packaging/release_meta.py version)
+          gh release upload "${GITHUB_REF_NAME}" \
+            "dist/H3P-${version}-macos-universal.zip" \
+            --clobber
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: macos-universal
+          path: dist/H3P-*-macos-universal.zip
+
+  windows:
+    name: Windows x64
+    needs: tag
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: |
+          set -euo pipefail
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+      - name: Build
+        run: cargo build --release --locked
+      - name: Pack the portable zip
+        run: |
+          set -euo pipefail
+          version=$(python3 packaging/release_meta.py version)
+          triple=$(rustc -vV | sed -n 's/^host: //p')
+          stage="packaging/windows/staging"
+          rm -rf "$stage"
+          mkdir -p "$stage" dist
+          cp target/release/h3p.exe "$stage/h3p.exe"
+          cp LICENSE "$stage/LICENSE"
+          python3 packaging/release_meta.py notices "$triple" >"$stage/THIRD-PARTY-NOTICES.txt"
+          folder="H3P-${version}-windows-x64"
+          rm -rf "dist/$folder"
+          mkdir -p "dist/$folder"
+          cp "$stage"/* "dist/$folder/"
+          /c/Windows/System32/tar.exe -a -cf "dist/${folder}-portable.zip" -C dist "$folder"
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Compile the installer
+        shell: pwsh
+        run: |
+          $version = python packaging/release_meta.py version
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" "/DMyAppURL=$url" "packaging\windows\h3p.iss"
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 packaging/release_meta.py version)
+          gh release upload "${GITHUB_REF_NAME}" \
+            "dist/H3P-${version}-windows-x64-setup.exe" \
+            "dist/H3P-${version}-windows-x64-portable.zip" \
+            --clobber
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: windows-x64
+          path: |
+            dist/H3P-*-windows-x64-setup.exe
+            dist/H3P-*-windows-x64-portable.zip
+
+  linux:
+    name: Linux ${{ matrix.cpu }}
+    needs: tag
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04 keeps the glibc baseline old enough for current Debian, Ubuntu and Fedora.
+          - runner: ubuntu-22.04
+            cpu: x86_64
+          - runner: ubuntu-22.04-arm
+            cpu: aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and packaging libraries
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libdbus-1-dev \
+            libwayland-dev \
+            libfontconfig1-dev \
+            libxkbcommon-dev \
+            dpkg-dev \
+            desktop-file-utils \
+            rpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: |
+          set -euo pipefail
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+      - name: Build and pack
+        run: |
+          set -euo pipefail
+          cargo build --release --locked
+          packaging/linux/package.sh target/release/h3p
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 packaging/release_meta.py version)
+          rpm_version=${version//-/\~}
+          gh release upload "${GITHUB_REF_NAME}" \
+            dist/H3P-${version}-linux-${{ matrix.cpu }}.tar.gz \
+            dist/h3p_${version}-1_*.deb \
+            dist/h3p-${rpm_version}-1.${{ matrix.cpu }}.rpm \
+            --clobber
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: linux-${{ matrix.cpu }}
+          path: |
+            dist/H3P-*-linux-${{ matrix.cpu }}.tar.gz
+            dist/h3p_*.deb
+            dist/h3p-*.rpm

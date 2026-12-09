@@ -1,0 +1,107 @@
+import { ConnState } from "globals.slint";
+import { Theme } from "theme.slint";
+
+// Textos derivados do estado, traduzidos na interface.
+export global Labels {
+    public pure function status(c: ConnState) -> string {
+        if (c == ConnState.scanning) {
+            return @tr("Searching for the headset…");
+        }
+        if (c == ConnState.connecting) {
+            return @tr("Connecting…");
+        }
+        if (c == ConnState.init) {
+            return @tr("Initializing…");
+        }
+        if (c == ConnState.syncing) {
+            return @tr("Syncing…");
+        }
+        if (c == ConnState.ready) {
+            return @tr("Connected");
+        }
+        if (c == ConnState.standby) {
+            return @tr("Connected · idle");
+        }
+        if (c == ConnState.reconnecting) {
+            return @tr("Reconnecting…");
+        }
+        if (c == ConnState.released) {
+            return @tr("Paused in background");
+        }
+        if (c == ConnState.error) {
+            return @tr("Connection error");
+        }
+        return @tr("Disconnected");
+    }
+
+    public pure function hint(c: ConnState, detail: string) -> string {
+        if (c == ConnState.released || c == ConnState.idle) {
+            return @tr("The connection pauses while this window is in the background, so other devices such as your phone can connect. Click this window to reconnect.");
+        }
+        if (c == ConnState.error) {
+            return @tr("Could not reach the headset ({}). Make sure it is on, nearby and not connected to another app, then click this window again.", detail);
+        }
+        return @tr("Connecting to the headset. Make sure it is on and nearby; settings appear as soon as they are read.");
+    }
+
+    public pure function status-color(c: ConnState) -> color {
+        if (c == ConnState.ready || c == ConnState.standby) {
+            return Theme.success;
+        }
+        if (c == ConnState.error) {
+            return Theme.danger;
+        }
+        if (c == ConnState.idle || c == ConnState.released) {
+            return Theme.text-tertiary;
+        }
+        return Theme.warning;
+    }
+
+    public pure function is-working(c: ConnState) -> bool {
+        return c == ConnState.scanning || c == ConnState.connecting || c == ConnState.init || c == ConnState.syncing || c == ConnState.reconnecting;
+    }
+
+    // Mesma ordem de protocol::keys::FUNCS.
+    out property <[string]> key-functions: [
+        @tr("None"),
+        @tr("Play / Pause"),
+        @tr("Previous track"),
+        @tr("Next track"),
+        @tr("Voice assistant"),
+        @tr("Volume up"),
+        @tr("Volume down"),
+        @tr("Game mode"),
+        @tr("Noise control"),
+    ];
+
+    public pure function gesture(action: int) -> string {
+        if (action == 1) {
+            return @tr("Single tap");
+        }
+        if (action == 2) {
+            return @tr("Double tap");
+        }
+        if (action == 3) {
+            return @tr("Triple tap");
+        }
+        if (action == 4) {
+            return @tr("Quadruple tap");
+        }
+        if (action == 5) {
+            return @tr("Press and hold");
+        }
+        return @tr("Action {}", action);
+    }
+
+    // Mesma ordem de protocol::eq::PRESETS, mais "Manual" no fim.
+    out property <[string]> eq-presets: [
+        @tr("Default"),
+        @tr("Pop"),
+        @tr("Bass boost"),
+        @tr("Rock"),
+        @tr("Soft"),
+        @tr("Classical"),
+        @tr("Spatial sound"),
+        @tr("Custom"),
+    ];
+}

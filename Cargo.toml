@@ -1,0 +1,53 @@
+[package]
+name = "h3p"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-only"
+
+[dependencies]
+slint = { version = "~1.19", features = ["unstable-winit-030"] }
+btleplug = "0.13"
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "time",
+    "sync",
+] }
+futures = "0.3"
+uuid = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+hex = "0.4"
+dirs = "6"
+sys-locale = "0.3"
+
+[build-dependencies]
+slint-build = "1.19"
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+tray-icon = "0.24.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3.8", default-features = false, features = [
+    "async-io",
+    "blocking",
+] }
+wayland-client = { version = "0.31", features = ["system", "dlopen"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "NSMenu",
+    "NSMenuItem",
+    "NSImage",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "NSString",
+] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }

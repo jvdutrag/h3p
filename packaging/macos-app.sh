@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Assembles the macOS app and the zip attached to a GitHub Release.
+# Info.plist carries NSBluetoothAlwaysUsageDescription: without it macOS kills the process on BLE.
+# The signature is ad hoc, so this Mac remembers the Bluetooth permission for this bundle id.
+# It is not a Developer ID signature, and the app is not notarized.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source "$HOME/.cargo/env" 2>/dev/null || true
+
+bin="${1:?path to the h3p binary}"
+version=$(python3 packaging/release_meta.py version)
+triple=$(rustc -vV | sed -n 's/^host: //p')
+stage="dist/H3P-${version}-macos"
+app="$stage/H3P.app"
+notices="$(mktemp)"
+trap 'rm -f "$notices"' EXIT
+
+python3 packaging/release_meta.py notices "$triple" >"$notices"
+rm -rf "$stage"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp "$bin" "$app/Contents/MacOS/h3p"
+chmod 755 "$app/Contents/MacOS/h3p"
+cp LICENSE "$app/Contents/Resources/LICENSE"
+cp "$notices" "$app/Contents/Resources/THIRD-PARTY-NOTICES.txt"
+cp LICENSE "$stage/LICENSE"
+cp "$notices" "$stage/THIRD-PARTY-NOTICES.txt"
+
+cat >"$app/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>H3P</string>
+  <key>CFBundleDisplayName</key><string>H3P</string>
+  <key>CFBundleIdentifier</key><string>app.h3p</string>
+  <key>CFBundleExecutable</key><string>h3p</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>${version}</string>
+  <key>CFBundleShortVersionString</key><string>${version}</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>The app uses Bluetooth to configure the QCY H3 Pro headphones (ANC, EQ, keys and other settings).</string>
+</dict>
+</plist>
+PLIST
+
+xattr -cr "$app"
+codesign --force --deep --sign - "$app"
+codesign --verify --strict "$app"
+# --norsrc keeps Finder AppleDouble files (._*) out of the zip. The signature lives in the binary.
+ditto -c -k --norsrc --keepParent "$stage" "dist/H3P-${version}-macos-universal.zip"
+echo "OK: dist/H3P-${version}-macos-universal.zip"

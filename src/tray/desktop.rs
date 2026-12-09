@@ -9,6 +9,7 @@ pub struct NativeMenu {
     heading: MenuItem,
     modes: Vec<(usize, CheckMenuItem)>,
     settings: MenuItem,
+    quit: MenuItem,
 }
 
 #[cfg(target_os = "windows")]
@@ -40,6 +41,7 @@ impl NativeMenu {
             item.set_text(mode_label(*index, label));
         }
         self.settings.set_text(labels.settings);
+        self.quit.set_text(labels.quit);
         #[cfg(target_os = "macos")]
         retitle_heading(&self.menu, labels.heading);
     }
@@ -59,7 +61,14 @@ pub fn install(dispatch: Dispatch, labels: &Labels) -> anyhow::Result<NativeMenu
     }
     let settings = MenuItem::new(labels.settings, true, None);
     actions.push((settings.id().clone(), Action::Settings));
-    menu.append_items(&[&PredefinedMenuItem::separator(), &settings])?;
+    let quit = MenuItem::new(labels.quit, true, None);
+    actions.push((quit.id().clone(), Action::Quit));
+    menu.append_items(&[
+        &PredefinedMenuItem::separator(),
+        &settings,
+        &PredefinedMenuItem::separator(),
+        &quit,
+    ])?;
     #[cfg(target_os = "macos")]
     decorate(&menu, labels.heading);
     let tray = TrayIconBuilder::new()
@@ -83,6 +92,7 @@ pub fn install(dispatch: Dispatch, labels: &Labels) -> anyhow::Result<NativeMenu
         heading,
         modes,
         settings,
+        quit,
     })
 }
 

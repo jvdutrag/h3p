@@ -17,6 +17,7 @@ use desktop::{install, NativeMenu};
 pub enum Action {
     Mode(usize),
     Settings,
+    Quit,
 }
 
 /// Menu mode indices (same as `Anc::from_ui`).
@@ -28,6 +29,7 @@ pub struct Labels {
     pub heading: &'static str,
     pub modes: [&'static str; 3],
     pub settings: &'static str,
+    pub quit: &'static str,
 }
 
 pub fn labels(locale: Locale) -> Labels {
@@ -36,11 +38,13 @@ pub fn labels(locale: Locale) -> Labels {
             heading: "Listening Mode",
             modes: ["Transparency", "Adaptive", "Noise Cancellation"],
             settings: "Settings...",
+            quit: "Quit H3P",
         },
         Locale::PtBr => Labels {
             heading: "Modo de escuta",
             modes: ["Transparência", "Adaptativo", "Cancelamento de ruído"],
             settings: "Configurações...",
+            quit: "Sair do H3P",
         },
     }
 }
@@ -104,4 +108,9 @@ pub fn set_visible(visible: bool) {
             menu.set_visible(visible);
         }
     });
+}
+
+/// Whether the icon is in the menu bar, so a hidden window can still be reopened.
+pub fn is_available() -> bool {
+    VISIBLE.get() && MENU.with(|slot| slot.get().is_some())
 }

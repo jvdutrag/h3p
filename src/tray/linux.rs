@@ -61,6 +61,15 @@ impl ksni::Tray for Indicator {
             }
             .into(),
         );
+        entries.push(ksni::MenuItem::Separator);
+        entries.push(
+            StandardItem {
+                label: self.labels.quit.into(),
+                activate: Box::new(|tray: &mut Self| (tray.dispatch)(Action::Quit)),
+                ..Default::default()
+            }
+            .into(),
+        );
         entries
     }
 }

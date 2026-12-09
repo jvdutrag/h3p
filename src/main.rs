@@ -206,6 +206,9 @@ fn main() -> anyhow::Result<()> {
                     }
                 });
             }
+            tray::Action::Quit => {
+                let _ = slint::quit_event_loop();
+            }
             tray::Action::Mode(index) => {
                 tray::restore_selection();
                 let state = ui.global::<AppState>();
@@ -223,7 +226,15 @@ fn main() -> anyhow::Result<()> {
         }
     });
     let _audio_poll = watch_audio_link(&ui);
-    slint::run_event_loop()?;
+    let focus = focus_tx.clone();
+    ui.window().on_close_requested(move || {
+        if !tray::is_available() {
+            let _ = slint::quit_event_loop();
+        }
+        focus.send_replace(false);
+        slint::CloseRequestResponse::HideWindow
+    });
+    slint::run_event_loop_until_quit()?;
 
     focus_tx.send_replace(false);
     let _ = cmd_tx.send((ui_bridge::next_revision(), UiCmd::Shutdown));

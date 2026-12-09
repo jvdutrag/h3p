@@ -1,4 +1,11 @@
 fn main() {
+    // Embeds the icon in the Windows executable (Explorer, taskbar, shortcuts).
+    #[cfg(windows)]
+    {
+        let mut res = winresource::WindowsResource::new();
+        res.set_icon("assets/icon.ico");
+        res.compile().expect("failed to embed the Windows icon");
+    }
     // Native style per system: Cupertino on macOS and Fluent elsewhere.
     // The SLINT_STYLE variable, if set, takes precedence.
     println!("cargo:rerun-if-env-changed=SLINT_STYLE");

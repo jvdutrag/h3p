@@ -23,6 +23,7 @@ rm -rf "$stage"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin" "$app/Contents/MacOS/h3p"
 chmod 755 "$app/Contents/MacOS/h3p"
+cp assets/icon.icns "$app/Contents/Resources/icon.icns"
 cp LICENSE "$app/Contents/Resources/LICENSE"
 cp "$notices" "$app/Contents/Resources/THIRD-PARTY-NOTICES.txt"
 cp LICENSE "$stage/LICENSE"
@@ -36,6 +37,7 @@ cat >"$app/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>H3P</string>
   <key>CFBundleDisplayName</key><string>H3P</string>
   <key>CFBundleIdentifier</key><string>app.h3p</string>
+  <key>CFBundleIconFile</key><string>icon</string>
   <key>CFBundleExecutable</key><string>h3p</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>${version}</string>

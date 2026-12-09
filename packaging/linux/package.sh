@@ -31,7 +31,7 @@ bundle="H3P-${version}-linux-${cpu}"
 mkdir -p "dist/$bundle"
 cp "$bin" "dist/$bundle/h3p"
 chmod 755 "dist/$bundle/h3p"
-cp LICENSE "$notices" packaging/linux/h3p.desktop "dist/$bundle/"
+cp LICENSE "$notices" packaging/linux/h3p.desktop assets/icon-256.png "dist/$bundle/"
 tar -czf "dist/${bundle}.tar.gz" -C dist "$bundle"
 rm -rf "dist/$bundle"
 
@@ -46,9 +46,10 @@ else
 fi
 
 root="$work/deb"
-mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/applications" "$root/usr/share/doc/h3p"
+mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/applications" "$root/usr/share/icons/hicolor/256x256/apps" "$root/usr/share/doc/h3p"
 install -m 755 "$bin" "$root/usr/bin/h3p"
 install -m 644 packaging/linux/h3p.desktop "$root/usr/share/applications/h3p.desktop"
+install -m 644 assets/icon-256.png "$root/usr/share/icons/hicolor/256x256/apps/h3p.png"
 install -m 644 LICENSE "$root/usr/share/doc/h3p/copyright"
 install -m 644 "$notices" "$root/usr/share/doc/h3p/THIRD-PARTY-NOTICES.txt"
 installed_size=$(du -sk "$root/usr" | cut -f1)
@@ -78,6 +79,7 @@ stage="$work/stage"
 mkdir -p "$stage"
 install -m 755 "$bin" "$stage/h3p"
 install -m 644 packaging/linux/h3p.desktop "$stage/h3p.desktop"
+install -m 644 assets/icon-256.png "$stage/h3p.png"
 install -m 644 LICENSE "$stage/LICENSE"
 install -m 644 "$notices" "$stage/THIRD-PARTY-NOTICES.txt"
 url_line=""
@@ -114,15 +116,18 @@ The corresponding source is the GitHub tag v${version}.
 rm -rf %{buildroot}
 mkdir -p %{buildroot}/usr/bin
 mkdir -p %{buildroot}/usr/share/applications
+mkdir -p %{buildroot}/usr/share/icons/hicolor/256x256/apps
 mkdir -p %{buildroot}/usr/share/doc/h3p
 install -m 755 ${stage}/h3p %{buildroot}/usr/bin/h3p
 install -m 644 ${stage}/h3p.desktop %{buildroot}/usr/share/applications/h3p.desktop
+install -m 644 ${stage}/h3p.png %{buildroot}/usr/share/icons/hicolor/256x256/apps/h3p.png
 install -m 644 ${stage}/LICENSE %{buildroot}/usr/share/doc/h3p/LICENSE
 install -m 644 ${stage}/THIRD-PARTY-NOTICES.txt %{buildroot}/usr/share/doc/h3p/THIRD-PARTY-NOTICES.txt
 
 %files
 /usr/bin/h3p
 /usr/share/applications/h3p.desktop
+/usr/share/icons/hicolor/256x256/apps/h3p.png
 /usr/share/doc/h3p/LICENSE
 /usr/share/doc/h3p/THIRD-PARTY-NOTICES.txt
 
